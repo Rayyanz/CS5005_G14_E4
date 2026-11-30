@@ -23,3 +23,16 @@ CS5005_G14_E4_Report.pdf
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Beamer build intermediates
+slides/*.aux
+slides/*.log
+slides/*.nav
+slides/*.out
+slides/*.snm
+slides/*.toc
+slides/*.vrb
+
+# Slides kept local only (still required in the submission ZIP)
+slides/presentation.pdf
+slides/presentation.tex

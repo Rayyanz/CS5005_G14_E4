@@ -20,6 +20,9 @@ python code/plots.py        # figures -> report/figures/*.pdf, results/plots/*.p
 cd report && pdflatex -interaction=nonstopmode -halt-on-error main.tex && pdflatex -interaction=nonstopmode -halt-on-error main.tex
 ```
 
+Packaging (maintainers, from the repository): `python code/package.py` builds the ZIP and the
+report PDF one folder up, then re-verifies them from a fresh extraction.
+
 The saved inputs are the reference data; `generate.py` reproduces them byte for byte.
 
 **Reproduce one report result (worked example WK_RUN):**

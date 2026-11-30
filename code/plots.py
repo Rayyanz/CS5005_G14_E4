@@ -51,7 +51,7 @@ def save(fig, name, rows, header):
 
 
 def family_bars(m, metric, name, ylabel, log=False, ref=None, fmt="{:.2f}"):
-    fig, axes = plt.subplots(1, 3, figsize=(7.2, 2.6))
+    fig, axes = plt.subplots(1, 3, figsize=(7.2, 2.15))
     rows, width = [], 0.36
     for ax, (fam, title) in zip(axes, FAMILIES):
         for j, method in enumerate(("rle", "lz77")):

@@ -98,12 +98,12 @@ reports `candidate_offsets`, which has no counterpart in RLE.
 
 | Report item | Cases | Source file(s) | Command |
 |---|---|---|---|
-| Fig. ratio by family (`report/figures/fig_ratio_by_family.pdf`) | LR_*, RB_*, WR_* (core) | `results/plots/fig_ratio_by_family.csv` | `python code/plots.py` |
-| Fig. work by family (`fig_work_by_family.pdf`) | the same | `results/plots/fig_work_by_family.csv` | `python code/plots.py` |
-| Fig. challenge (`fig_challenge_ratio.pdf`) | CH_D64, CH_D65, CH_SR, CH_HDR16 | `results/plots/fig_challenge_ratio.csv` | `python code/plots.py` |
-| Fig. LZ77 match lengths (`fig_lz77_match_lengths.pdf`) | LR_4096, RB_4096, WR_4096 | `results/plots/fig_lz77_match_lengths.csv` | `python code/plots.py` |
-| Worked-example traces | WK_RUN, WK_BLK | `results/traces/WK_*` | `python code/run_all.py` |
-| Prediction table | all | `results/predictions.csv` | `python code/predict.py` |
+| Table 1 (core results, Section 7.1) | LR_*, RB_*, WR_* (core) | `results/measurements.csv` | `python code/run_all.py` |
+| Figure 1 (ratio and work by family) | the same | `results/plots/fig_ratio_by_family.csv`, `fig_work_by_family.csv` | `python code/plots.py` |
+| Table 2 (challenge, Section 7.2) | CH_D64, CH_D65, CH_SR, CH_HDR16 | `results/measurements.csv`, `results/predictions.csv` (plot: `results/plots/fig_challenge_ratio.*`) | `python code/run_all.py`, `python code/predict.py` |
+| Match-length counts quoted in Section 7.1 | LR_4096, RB_4096, WR_4096 | `results/structure.csv` (plot: `results/plots/fig_lz77_match_lengths.*`) | `python code/plots.py` |
+| Section 3 trace table | WK_RUN, WK_BLK | `results/traces/WK_*` | `python code/run_all.py` |
+| Prediction check (Section 7.1) | all | `results/predictions.csv` | `python code/predict.py` |
 
 ## Members, roles, files and functions
 

@@ -1,6 +1,6 @@
 % CS5005 Advanced Analysis of Algorithms, Fall 2026
 % Standard group report template Revision 3. Compile with pdfLaTeX.
-% Replace every guidance paragraph and placeholder. Keep section order and layout.
+% DRAFT: items marked \Verify{...} must be checked by the named student and the marker removed.
 \documentclass[12pt,letterpaper]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage[T1]{fontenc}
@@ -32,20 +32,20 @@
 \renewcommand{\headrulewidth}{0pt}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 
-% EDIT THESE FIELDS. Use IDs assigned by the instructor.
-\newcommand{\GroupID}{GXX}
-\newcommand{\InvestigationID}{AX}
-\newcommand{\InvestigationTitle}{Replace with the assigned investigation title}
-\newcommand{\StudentOneName}{Student One Full Name}
-\newcommand{\StudentOneRoll}{YYi-0000}
-\newcommand{\StudentTwoName}{Student Two Full Name}
-\newcommand{\StudentTwoRoll}{YYi-0000}
-\newcommand{\MethodA}{Method A}
-\newcommand{\MethodB}{Method B}
-% Guidance is visible to help you write. Replace it with completed content.
+\newcommand{\GroupID}{G14}
+\newcommand{\InvestigationID}{E4}
+\newcommand{\InvestigationTitle}{Runs and repeated blocks in RLE and LZ77}
+\newcommand{\StudentOneName}{Muhammad Rayyan}
+\newcommand{\StudentOneRoll}{26I-7827}
+\newcommand{\StudentTwoName}{Hamza Mahmood}
+\newcommand{\StudentTwoRoll}{25I-7810}
+\newcommand{\MethodA}{RLE}
+\newcommand{\MethodB}{LZ77}
 \newcommand{\Guide}[1]{\par{\small\color{black!60}\textit{#1}}\par}
 \newcommand{\Fill}{\textit{[Replace]}}
 \newcommand{\Path}[1]{\texttt{\detokenize{#1}}}
+% Draft marker: remove every \Verify after the named student has checked the item.
+\newcommand{\Verify}[1]{{\color{red}\textbf{[#1]}}}
 \begin{document}
 
 {\Large\bfseries \InvestigationTitle\par}
@@ -59,208 +59,231 @@
 \textbf{Student 2} & \StudentTwoName & \texttt{\StudentTwoRoll}\\
 \end{tabularx}
 
-\Guide{This is a writing template, not a completed report. Replace all guidance, example labels and placeholders. Sections 1--8 together must occupy 6--8 pages, including this identity block, tables and figures. References and Appendices A--B are excluded. Do not add a separate cover page or change the font size, margins or one-column layout. Dates and submission instructions are on Google Classroom.}
-
 \section{Summary and question}
-\Guide{State your assigned question, the investigated methods and a precise claim with its conditions. After completing the investigation, summarize the strongest finding and its principal limitation. A claim that the program works is not enough.}
-\textbf{Assigned question:} \Fill
+\textbf{Assigned question:} How do runs and repeated multi-byte blocks affect modeled size and encoding work in run-length encoding (RLE) and non-overlapping LZ77?
 
-\textbf{Investigatory claim or hypothesis:} \Fill
+\textbf{Investigatory claim:} Under the course size model, RLE's size is set by the number of maximal runs and its work by $n$ alone; LZ77's size is set by how many bytes each token copies from the last $W=64$ bytes, and its work by the window. Hence (i) long single-byte runs favour RLE in \emph{both} size and work; (ii) multi-byte blocks repeated within $W$ favour LZ77, while RLE expands them to $\approx2\times$; (iii) weakly repetitive data expands under both.
 
-\textbf{Conditions and scope of the claim:} \Fill
+\textbf{Conditions and scope:} the brief's modeled bit format (Section 2), $W=64$, $L=32$, greedy longest match with naive search, no entropy coding; work is byte comparisons, not time.
 
-\textbf{Main finding and limitation:} \Fill
+\textbf{Main finding and limitation:} (i)--(iii) hold on every core case, and all 121 exact predictions equal the measurements. The recommendation ``LZ77 for repeated blocks, RLE for runs'' needs conditions: a reuse distance of 65 instead of 64 bytes takes LZ77 from ratio 0.126 to 2.751, and 2-byte runs leave RLE at 1.005 (no saving). Evidence: synthetic inputs, one $(W,L)$.
 
 \section{Problem model and methods}
 \subsection{Inputs outputs and assumptions}
-\Guide{Define the problem, objective and valid input domain. Define all symbols, size parameters and units. Explain what varies and what is held fixed.}
-\begin{tabularx}{\textwidth}{@{}lYY@{}}
+Each method turns a byte string into tokens that the supplied decoder must rebuild exactly. Fixed: token formats, $W$, $L$, header, tie rule. Varied: $n$ and the input family.
+
+{\small\begin{tabularx}{\textwidth}{@{}lYY@{}}
 \toprule
-Symbol or field & Meaning and unit & Domain or assumption\\
+Symbol & Meaning and unit & Domain or assumption\\
 \midrule
-\Fill & \Fill & \Fill\\
-\Fill & \Fill & \Fill\\
+$n$; $r_i$; $b$ & input length; $i$-th maximal run; repeated block length (bytes) & $0\le n<2^{32}$; $\sum r_i=n$; $b\le L$ in RB\\
+$W, L$ & LZ77 window and maximum match (bytes) & fixed $W=64$, $L=32$\\
+$T$; $C$ & tokens emitted; byte comparisons (one equality test) & $T\le n$; same unit for both methods\\
+$B$; $\rho$ & modeled bits incl.\ 32-bit header; ratio $B/(8n)$ & supplied counters; $\rho<1$ saves, undefined at $n=0$\\
 \bottomrule
-\end{tabularx}
+\end{tabularx}}
 
 \subsection{Compared methods and implementation}
-\Guide{Set the method metadata commands to the exact methods or variants in your brief. Cover each method in the worked example, correctness reasoning, cost analysis and results. Describe essential decisions, data structures, preprocessing and tie-breaking. Identify supplied code and external adaptations. Cite credible algorithm and theorem sources, for example using \texttt{\textbackslash cite\{replace-source\}} \cite{replace-source}. Library routines may independently verify results but must not conceal a required core algorithm.}
-\begin{tabularx}{\textwidth}{@{}lYY@{}}
+{\small\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.6cm}@{}}
 \toprule
 Method & Variant and main decisions & Code ownership and source\\
 \midrule
-\MethodA & \Fill & \Fill\\
-\MethodB & \Fill & \Fill\\
+\MethodA & Single left-to-right scan; emits $(\text{byte},\text{count})$ for each maximal run; a run longer than 255 is cut into chunks of 255 and a remainder. Token = 8+8 bits. & \Path{code/rle.py: encode_rle} (Student 1). Format from the course FORMAT.md \cite{format}.\\
+\MethodB & At cursor $p$ try every $d=1..\min(W,p)$ with length cap $\min(L,d,n-p)$ (length $\le d$: no overlap); keep a strictly longer match only, so ties go to the smallest $d$; literal $(0,0,x)$ if best $<2$, else $(d,\ell,\text{next})$, next absent only at the end. Token $1+7+6$ bits, $+8$ with a byte. & \Path{code/lz77.py: encode_lz77} (Student 2), after \cite{ziv77,blelloch}.\\
 \bottomrule
-\end{tabularx}
+\end{tabularx}}
+
+Supplied and unchanged: decoders and bit counters in \Path{code/codecs_supplied.py} \cite{format}; field widths $\lceil\log_2 65\rceil=7$ and $\lceil\log_2 33\rceil=6$ bits.
 
 \section{Worked example and prediction}
 \subsection{A small stated input}
-\Guide{Give the complete input and explain why it exposes an important behaviour. Show the meaningful decisions of both methods. You may change the columns below to fit the assigned algorithms.}
-\textbf{Input and assumptions:} \Fill
+Two saved inputs expose the behaviours of interest: \Path{WK_RUN} = 300 copies of \texttt{A} (count splitting; LZ77 copying a run) and \Path{WK_BLK} = \texttt{uvwxyz} repeated 3 times (18 bytes, a block reused at distance 6). Traces: \Path{results/traces/WK_*}.
+\Verify{Student 1 and 2: confirm these rows against your own hand traces, then remove this marker}
 
-\begin{tabularx}{\textwidth}{@{}lYYY@{}}
+\begin{table}[!htb]
+{\small\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.6cm}@{}}
 \toprule
-Step & \MethodA & \MethodB & Explanation\\
+Input & \MethodA\ tokens & \MethodB\ tokens $(d,\ell,\text{next})$ & Explanation\\
 \midrule
-\Fill & \Fill & \Fill & \Fill\\
-\Fill & \Fill & \Fill & \Fill\\
-\Fill & \Fill & \Fill & \Fill\\
+WK\_RUN & (A,255) at byte 255 the chunk is full, so it is emitted; (A,45) & $p{=}0$: literal; $p{=}1$: only $d{=}1$, $\ell\le d=1<2$, literal; $p{=}2$: (2,2,A); $p{=}5$: (5,5,A); $p{=}11$: (11,11,A); $p{=}23$: (23,23,A); $p{=}47$..245: seven (32,32,A); $p{=}278$: (22,22,null) & LZ77 cannot copy a run faster than ``length $\le$ offset'' allows: each match roughly doubles the copied prefix until $L$ caps it; ties pick the smallest $d$, i.e.\ $d=32$.\\
+WK\_BLK & 18 tokens $(x,1)$: no two neighbouring bytes are equal & six literals \texttt{u}..\texttt{z}; $p{=}6$: (6,6,\texttt{u}); $p{=}13$: (6,5,null) & At $p{=}13$, $d=12$ also matches but gives the same 5 bytes (capped by $n-p$); the smaller $d=6$ wins the tie.\\
 \bottomrule
-\end{tabularx}
+\end{tabularx}}
+\end{table}
 
 \subsection{Manually derived quantitative prediction}
-\Guide{Derive an output quantity or operation count before comparing it with measured values. State the reasoning and any parameter dependence. Use the actual symbols defined in Section 2. Use native LaTeX mathematics such as \(T(n)\), \(S(n)\) and \(\Theta(n\log n)\) where appropriate; these examples are notation, not prescribed answers.}
-\textbf{Predicted quantity and derivation:} \Fill
+\textbf{RLE (Student 1).} A maximal run of $r$ bytes costs $\lceil r/255\rceil$ tokens, so
+\[ B_{\text{RLE}} = 32 + 16\sum_i \lceil r_i/255\rceil,\qquad C_{\text{RLE}} = n-1 . \]
+WK\_RUN: $\lceil 300/255\rceil=2$ tokens, $B=64$, $\rho=64/2400=0.0267$, $C=299$. WK\_BLK: 18 runs of 1, $B=32+288=320$, $\rho=2.22$. If all runs are $\le255$ with mean $\bar r$, $\rho\approx 2/\bar r$: RLE saves space only when $\bar r>2$. The best case is $16$ bits per 255 bytes, $\rho\to 0.0078$.
 
-\textbf{Connection to the central claim:} \Fill
+\textbf{LZ77 (Student 2).} In a run with no usable history the best length equals the bytes already seen ($\ell\le d$), so matches grow $2,5,11,23$ and then stay at $L=32$ with $d=32$, covering 33 bytes per token. A run of $r\ge47$ bytes therefore needs $6+\lceil(r-47)/33\rceil$ tokens. WK\_RUN: $6+\lceil253/33\rceil=14$ tokens, $B=32+13\cdot22+14=332$, $\rho=0.138$. WK\_BLK: 6 literals, one 6-byte match, one final match: $B=32+7\cdot22+14=200$. A block of $b\le L$ repeated at distance $b$ costs about $b$ literals, then one token per 33 bytes; hence $\rho\ge22/264=1/12$ on long inputs.
+
+\textbf{Work prediction.} A steady LZ77 token in a run tries 64 offsets and each matches to its cap: $C=\sum_{d=1}^{64}\min(32,d)=1552$ comparisons per 33 bytes ($\approx47$ per byte, against RLE's 1); a literal with a full window costs $\ge64$. \textbf{Connection to the claim:} these formulas separate the sources of saving (run length vs.\ copy length within $W$) and predict where each fails. \Path{code/predict.py} evaluates them from the saved construction parameters only, never from encoder output.
+
+
 
 \section{Correctness and limitations}
-\Guide{State the property being justified and its assumptions. Give a focused invariant, direct argument or other suitable reasoning, including why updates preserve the property and why termination yields the claimed result. Cite established theorems and explain applicability. Distinguish feasibility, optimality, stability or exact recovery where relevant. Finite experiments alone do not prove a universal claim.}
-\textbf{Property:} \Fill
+\textbf{Property (RLE).} The output is a list of $(v,c)$ with $1\le c\le255$, concatenating $v^c$ gives the input, and a token repeats the previous byte only if the previous count is 255 (runs are maximal, split only where required).
 
-\textbf{Assumptions and argument:} \Fill
+\textbf{Argument (RLE).} Invariant after reading byte $i$: emitted tokens followed by the open chunk $(v,c)$ decode to $x_0..x_i$, $1\le c\le255$, and $v=x_i$. Initially $(x_0,1)$. If $x_{i+1}=v$ and $c<255$, the chunk grows; if $c=255$, it is emitted and a new chunk $(v,1)$ opens; if $x_{i+1}\ne v$, the chunk is emitted and $(x_{i+1},1)$ opens. Each case keeps the invariant and only the full-chunk case puts two equal-byte tokens next to each other. The loop runs over $n-1$ positions, then the open chunk is emitted, so it terminates with an exact, maximal encoding.
+\Verify{Student 1: rewrite in your own words}
 
-\textbf{What this argument does not establish:} \Fill
+\textbf{Property (LZ77).} Every token is a valid non-overlapping reference that the supplied decoder can follow, the cursor always advances, and each match is the longest with the smallest offset on ties.
+
+\textbf{Argument (LZ77).} Before each token, bytes $x_0..x_{p-1}$ are encoded. A match uses $1\le d\le\min(W,p)$, so its source starts inside the already decoded output; $\ell\le d$ means the whole source $x_{p-d}..x_{p-d+\ell-1}$ precedes $p$, so no byte is copied before it is decoded; $\ell\le n-p$ prevents running past the end. Equality was checked byte by byte, so the copy rebuilds $x_p..x_{p+\ell-1}$. Progress: a literal consumes 1 byte, a match at least 2, so $T\le n$ and the loop ends. The next byte is null only if $p+\ell=n$, which happens at most once, on the last token. Every $d$ is tried and the best is replaced only by a strictly longer match while $d$ increases, so the choice is the longest match and the smallest $d$ among equals.
+\Verify{Student 2: rewrite in your own words}
+
+\textbf{Checks:} 203/203 independent checks pass: supplied-decoder round trip, bit recount, run maximality and brute-force re-derivation of every LZ77 token (\Path{results/checks.csv}).
+
+\textbf{What this does not establish:} greedy longest match is not an optimal parse, and the supplied decoder checks validity, not the longest-match choice. Passing checks on 29 inputs supports, but does not prove, the arguments.
 
 \section{Complexity analysis}
-\Guide{Derive the costs from the actual implementation, including preprocessing, loops, recursion, data structures and auxiliary storage. Define every parameter and state the operation model. Distinguish arithmetic-operation counts from full bit complexity where relevant. Add reasoning below the table rather than quoting bounds without a derivation.}
-\begin{tabularx}{\textwidth}{@{}lYYY@{}}
+\begin{table}[!htb]
+{\small\begin{tabularx}{\textwidth}{@{}lp{1.9cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.6cm}@{}}
 \toprule
-Method & Preprocessing & Main computation & Auxiliary space\\
+Method & Prep. & Main computation & Auxiliary space\\
 \midrule
-\MethodA & \Fill & \Fill & \Fill\\
-\MethodB & \Fill & \Fill & \Fill\\
+\MethodA & none & exactly $n-1$ comparisons, $\Theta(n)$ time & $O(1)$ beyond the $T\le n$ output tokens\\
+\MethodB & none & per token $\min(W,p)$ candidates, each $\le\min(L,d)+1$ comparisons: $O(T\,W\,L)\subseteq O(nWL)$ & $O(1)$ beyond the output; the window is an index range into the input\\
 \bottomrule
-\end{tabularx}
+\end{tabularx}}
+\end{table}
 
-\textbf{Derivation and assumptions:} \Fill
+\textbf{Derivation and assumptions:} unit cost per byte comparison; interpreter overhead not counted. RLE compares each byte after the first once with the open run byte (the split test compares no bytes), so $C=n-1$ always. LZ77 offset $d$ costs (matched $+1$) on a mismatch or $\min(L,d,n-p)$ when capped, so $\min(W,p)\le C_{\text{token}}\le W(L+1)=2112$; with $n/(L+1)\le T\le n$, total work lies between $\approx nW/(L+1)$ and $nW(L+1)$, linear in $n$ for fixed $W,L$.
 
-\textbf{Effect of implementation choices:} \Fill
+\textbf{Effect of implementation choices:} the naive search tries all $\min(W,p)$ candidates (no early exit, no index, as the brief requires); runs are LZ77's worst case for work.
 
 \section{Experimental design}
 \subsection{Input families and completed conditions}
-\Guide{Complete all input families or workloads and sizes or settings required by your assigned brief. The core study has at least nine completed input/configuration conditions. Use prescribed values where the brief fixes them; where values are suggested, document your choices within its stated domain. Give every saved input/configuration a case ID and run every compared method on it. Distinguish core, worked, challenge and extra cases. A change of seed alone is not a new structural family.}
-\begin{tabularx}{\textwidth}{@{}lYYY@{}}
+\begin{table}[!htb]
+{\small\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{2.4cm}@{}}
 \toprule
-Family & Generation rule & Sizes or settings & Fixed factors\\
+Family & Generation rule & Sizes $n$ & Fixed factors\\
 \midrule
-F1 & \Fill & \Fill & \Fill\\
-F2 & \Fill & \Fill & \Fill\\
-F3 & \Fill & \Fill & \Fill\\
+Long runs (LR) & 4--7 runs, a distinct byte per run, e.g.\ 1024 = 300+40+520+164; 2, 4 and 5 runs exceed 255 & 1024, 4096, 16384 & deterministic (no seed)\\
+Repeated blocks (RB) & 96-byte segments, each a block of $b$ distinct bytes repeated, $b$ cycling 4,6,8,12,16,24,32; neighbouring segments use disjoint bytes, so no run exceeds 1 and every reuse distance is a multiple of $b$ within $W$ & 1024, 4096, 16384 & seeds 11, 12, 13\\
+Weak repetition (WR) & uniform bytes over 16 symbols \texttt{a}..\texttt{p} & 1024, 4096, 16384 & seed 1 (core) + seeds 2--5 (extra)\\
 \bottomrule
-\end{tabularx}
+\end{tabularx}}
+\end{table}
 
-\Guide{Expand or adapt this inventory. Save the actual input files for every core, worked, challenge and other reported case. Include generation code, parameters and seeds as supporting material. Case IDs must match data/manifest.csv and the saved outputs and measurements. A generator alone does not satisfy the dataset requirement.}
-\begin{tabularx}{\textwidth}{@{}llYY@{}}
-\toprule
-Case ID & Family & Size or setting & Saved input file\\
-\midrule
-C01 & \Fill & \Fill & \Fill\\
-C02 & \Fill & \Fill & \Fill\\
-C03 & \Fill & \Fill & \Fill\\
-C04 & \Fill & \Fill & \Fill\\
-C05 & \Fill & \Fill & \Fill\\
-C06 & \Fill & \Fill & \Fill\\
-C07 & \Fill & \Fill & \Fill\\
-C08 & \Fill & \Fill & \Fill\\
-C09 & \Fill & \Fill & \Fill\\
-\bottomrule
-\end{tabularx}
+The suggested 256 bytes was replaced by 16384: a 256-byte file cannot hold ``a few long runs, some exceeding 255''. Core: \Path{LR_n}, \Path{RB_n}, \Path{WR_n} (9 cases); extra \Path{WR_n_S2..S5}; worked \Path{WK_RUN}, \Path{WK_BLK}; challenge \Path{CH_*}; edge checks \Path{EDGE_*}. \Path{data/manifest.csv} lists all 29 inputs (\Path{data/inputs/<case_id>.bin}).
 
 \subsection{Measurements controls and execution}
-\Guide{Define at least two relevant measurements and their units, including computational work where practical. Follow the brief's counter rules, measurement boundaries and preprocessing requirements. State controls, environment, seeds and execution limits. Runtime is optional unless the brief expressly requires it. If reported, save five fresh timings per method/input and their median with units. Explain instrumentation overhead and what is included or excluded. Do not record a cutoff as a completed runtime or replace a required core comparison with an incomplete extra case.}
-\begin{tabularx}{\textwidth}{@{}lYY@{}}
-\toprule
-Measurement & Definition and unit & How it is obtained\\
-\midrule
-\Fill & \Fill & \Fill\\
-\Fill & \Fill & \Fill\\
-\bottomrule
-\end{tabularx}
+\begin{sloppypar}
+\textbf{Measurements} (all CSVs use the required headers):
+\begin{itemize}
+\item \emph{Size:} $B$ in bits from the supplied counters, $\rho$ and $T$.
+\item \emph{Work:} $C$ for both methods, plus LZ77 candidate offsets, from the encoder counters.
+\item \emph{Structure:} run-length histogram and split runs; LZ77 match lengths, offsets and literals (\Path{results/structure.csv}).
+\item \emph{Verification:} exact byte equality after decoding with the supplied decoders (\Path{results/checks.csv}).
+\item \emph{Records:} token streams in \Path{results/outputs/<case_id>_<method>.json}; predictions in \Path{results/predictions.csv}.
+\end{itemize}
+\end{sloppypar}
 
-\textbf{Environment and reproducibility:} \Fill
+\textbf{Environment and reproducibility:} Python 3.13.5, Windows 11 x86-64, standard library only for the algorithms (matplotlib 3.10.0 for figures). Counts are deterministic (\texttt{repeat} blank); no timing is reported, and every case finishes (under 4\,s in total), so no cutoff was needed. \Path{python code/run_all.py} then \Path{python code/check_all.py} reproduce every value.
 
-\Guide{Use the exact CSV headers below. All file paths in records and contribution evidence are relative to the submitted ZIP root. Quote CSV fields containing commas. Explain method labels, units and output JSON fields in README.md.}
-\textbf{Data manifest:} \Path{data/manifest.csv}\\
-{\small\Path{case_id,family,size_or_setting,input_file,parameters,seed}}
+\textbf{Controls and possible confounders:} both methods read the same saved file under the same settings; verification runs outside the counters. In LR a larger $n$ also changes the run lengths, so size is explained through $r_i$, not $n$; in RB the segment length is fixed (96 bytes), so $n$ changes only the number of segments. WR uses 5 seeds per size; edge inputs are checks only.
 
-\textbf{Measurements:} \Path{results/measurements.csv}\\
-{\small\Path{case_id,method,metric,value,unit,repeat}}
 
-\textbf{Verification outcomes:} \Path{results/checks.csv}\\
-{\small\Path{case_id,method,check,passed,details}}
-\Guide{Use one manifest row per saved input/configuration and one measurement row per observation. Seed is blank for deterministic data; repeat is blank for deterministic counts. If timing is reported, use repeats 1--5 and median. In checks.csv, passed is true or false and details identifies what was checked or any discrepancy. The independent checks run outside compared counters or timing. These are algorithm-output checks; a professional software-testing portfolio is not required.}
-
-\textbf{Controls and possible confounders:} \Fill
-
-\textbf{Execution limits and treatment of extra cases:} \Fill
 
 \section{Results and discussion}
 \subsection{Measured results and the prediction}
-\Guide{Use compact numerical summaries and readable figures. All labels, units and case IDs must be explicit. Compare the measured results with Section 3 and explain the agreement or disagreement. The table below demonstrates structure only; replace the placeholders, adapt metrics and add rows as needed. Save full measurements in results/measurements.csv and complete outputs in results/outputs/. Save required traces in results/traces/ and every output-verification outcome in results/checks.csv. Each report figure or table must identify the relevant case IDs, raw result paths and the README command used to reproduce it. Save plotted numeric values as well as the image.}
-\begin{tabularx}{\textwidth}{@{}llYY@{}}
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}l rrr rrrr@{}}
 \toprule
-Case ID & Method & Work count with unit & Other measurement with unit\\
+ & \multicolumn{3}{c}{\MethodA} & \multicolumn{4}{c}{\MethodB}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-8}
+Case & $B$ (bits) & $\rho$ & $C$ & $B$ (bits) & $\rho$ & $T$ (lit/match) & $C$\\
 \midrule
-\Fill & \MethodA & \Fill & \Fill\\
-\Fill & \MethodB & \Fill & \Fill\\
+LR\_1024 & 144 & 0.018 & 1023 & 1080 & 0.132 & 48 (5/43) & 40833\\
+LR\_4096 & 336 & 0.010 & 4095 & 3354 & 0.102 & 151 (10/141) & 181545\\
+LR\_16384 & 1104 & 0.008 & 16383 & 11618 & 0.089 & 527 (10/517) & 756841\\
+RB\_1024 & 16416 & 2.004 & 1023 & 3654 & 0.446 & 165 (122/43) & 13191\\
+RB\_4096 & 65568 & 2.001 & 4095 & 16172 & 0.494 & 734 (574/160) & 57350\\
+RB\_16384 & 262176 & 2.000 & 16383 & 64550 & 0.492 & 2933 (2296/637) & 230812\\
+WR\_1024 & 15312 & 1.869 & 1023 & 15916 & 1.943 & 722 (576/146) & 47397\\
+WR\_4096 & 61376 & 1.873 & 4095 & 63700 & 1.944 & 2894 (2311/583) & 195051\\
+WR\_16384 & 244576 & 1.866 & 16383 & 253618 & 1.935 & 11527 (9181/2346) & 782062\\
 \bottomrule
-\end{tabularx}
+\end{tabular}
+\caption{Core results (9 cases $\times$ 2 methods). $C$ = byte comparisons. Source: \Path{results/measurements.csv}; command \Path{python code/run_all.py}.}
+\label{tab:core}
+\end{table}
 
-\begin{figure}[htbp]
+\begin{figure}[!tb]
 \centering
-\fbox{\parbox[c][2.5cm][c]{0.91\linewidth}{\centering
-Replace this box with a legible plot using \texttt{\textbackslash includegraphics}.\\
-Show axis labels, units and a legend where needed.}}
-\caption{Replace with the measured relationship and the relevant cases.}
+\includegraphics[width=0.92\linewidth]{figures/fig_ratio_by_family.pdf}
+\includegraphics[width=0.92\linewidth]{figures/fig_work_by_family.pdf}
+\caption{Top: compression ratio $\rho=B/8n$ (dashed line: $\rho=1$). Bottom: byte comparisons per input byte (log scale). Core cases LR/RB/WR; data \Path{results/plots/fig_ratio_by_family.csv}, \Path{fig_work_by_family.csv}; command \Path{python code/plots.py}.}
 \label{fig:main-result}
 \end{figure}
-\textbf{Interpretation and evidence file locations:} \Fill
+
+\textbf{Size.} On long runs RLE needs 7, 19 and 67 tokens, exactly $\sum\lceil r_i/255\rceil$ (3, 13 and 60 of them from splitting). LZ77 is about 10 times larger because a token covers at most 33 bytes; its ratio falls towards the predicted floor $1/12$ as runs lengthen (0.132, 0.102, 0.089). On repeated blocks RLE gives $\rho=2.00$ (every byte is its own run) and LZ77 0.45--0.49; 74--78\% of LZ77 tokens are literals, because each new block costs $b$ literals before it can be copied. Weak repetition expands under both. RLE's mean over 5 seeds matches the predicted $2(1-1/16)=1.875$ (1.876, 1.874, 1.873). LZ77 finds mostly 2-byte matches (WR\_4096: 548 of 583; LR\_4096: 114 of 141 at length 32; \Path{results/structure.csv}), which save too little against a 22-bit token: mean $\rho$ 1.92--1.94, below RLE in only 1 of 15 files.
+
+\textbf{Work.} RLE always makes $n-1$ comparisons; LZ77 makes 13--48 per byte. Long runs approach the predicted $1552/33\approx47$ (39.9, 44.3, 46.2); in WR a literal costs $\approx64\cdot16/15\approx68$. RB is cheapest (12.9--14.1) because most candidates fail at the first comparison; there, the first appearance of each block (about 64 comparisons per byte) dominates.
+
+\textbf{Prediction check.} \Path{code/predict.py} predicts 121 values (tokens, bits, comparisons, candidates, matched bytes) for LR, RB, the worked inputs and three challenges from construction parameters only; all 121 equal the measurements (\Path{results/predictions.csv}), e.g.\ RB\_4096: $T=734$, $B=16172$, $C=57350$.
 
 \subsection{Challenge case}
-\Guide{Complete the exact challenge required by your brief. Save its actual input and required outputs or traces. It may overlap a core or worked case only where the guide or assigned brief permits this; an expressly separate challenge must remain separate. State the input, prediction, observed evidence and resulting refinement. Do not force a counterexample to a correct theorem or require every method to win.}
-\textbf{Claim or assumption examined:} \Fill
+\textbf{Claim examined:} the recommendation drawn from the core results, ``LZ77 for repeated blocks, RLE for runs''. \textbf{Inputs:} \Path{CH_D64}/\Path{CH_D65}: 64 or 65 distinct bytes repeated to 4096 bytes (reuse distance at or just beyond $W$); \Path{CH_SR}: 4096 bytes of runs of length 1--3 (seed 7); \Path{CH_HDR16}: \texttt{abcd}$\times4$.
 
-\textbf{Case ID and input:} \Fill
 
-\textbf{Prediction and observed result:} \Fill
 
-\textbf{Effect on the claim:} \Fill
+\textbf{Prediction and observed result:} Beyond $W$ no offset reaches the earlier copy, so LZ77 emits only literals: predicted and measured $B=32+22\cdot4096=90144$ ($\rho=2.751$), against 0.126 at distance 64; RLE is 2.001 for both. For short runs RLE gives $\rho\approx2/\bar r$; measured 1.005. A model with no matches across runs predicts all-literal LZ77, but random bytes repeat inside the window: 111 matches of length 2--3 appear, so the model is slightly wrong, yet LZ77 still reaches $\rho=2.586$. On \Path{CH_HDR16} the LZ77 tokens take 124 bits, fewer than the 128 original bits, but the header raises $B$ to 156 ($\rho=1.22$). The header adds $4/n$ to $\rho$: under 1\% only for $n>400$.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Case & What changes & $\rho_{\text{RLE}}$ & $\rho_{\text{LZ77}}$ & LZ77 $T$ (lit/mat.) & LZ77 $B$ pred./meas.\\
+\midrule
+CH\_D64 & distance $=W$ & 2.001 & 0.126 & 187 (64/123) & 4138 / 4138\\
+CH\_D65 & distance $=W+1$ & 2.001 & 2.751 & 4096 (4096/0) & 90144 / 90144\\
+CH\_SR & runs of 1--3 bytes & 1.005 & 2.586 & 3850 (3739/111) & 90144 / 84732 (model)\\
+CH\_HDR16 & $n=16$ & 2.250 & 1.219 & 6 (4/2) & 156 / 156\\
+\bottomrule
+\end{tabular}
+\caption{Challenge cases (\Path{data/inputs/CH_*.bin}; \Path{results/predictions.csv}; plot \Path{results/plots/fig_challenge_ratio.png}).}
+\label{tab:challenge}
+\end{table}
+
+\textbf{Effect on the claim:} the recommendation holds only with its conditions stated: LZ77 needs the earlier copy within $W$ bytes, otherwise it costs 22 bits per byte, worse than RLE; RLE needs mean run length above 2 bytes; and on inputs of a few dozen bytes the header can reverse a saving.
 
 \subsection{Limitations}
-\Guide{Explain limits arising from input coverage, cost model, implementation, supplied baseline, sampling or measurement. Distinguish measured results, derived predictions and cited guarantees.}
-\Fill
+Inputs are synthetic with clean structure (distinct bytes inside blocks, disjoint neighbouring segments); real data mixes the families. Sizes are modeled bits without entropy coding, for one $(W,L)$. Work counts comparisons of a naive search, not time. WR claims rest on 5 seeds per size. Greedy parsing is not optimal, so LZ77 sizes are for this parser only.
 
 \section{Conclusion}
-\Guide{Answer the assigned question directly. State whether the claim is supported, qualified or rejected, why, and within which conditions. Equal performance or lack of improvement can be a valid conclusion. Do not introduce unsupported general claims.}
-\Fill
+Runs and repeated blocks act through different quantities. RLE's size is $32+16\sum\lceil r_i/255\rceil$ bits and its work always $n-1$ comparisons: long runs reach $\rho\approx0.008$ at minimal work, but every byte that differs from its neighbour costs 16 bits, doubling block-structured or random data. LZ77's size depends on how many bytes each 22-bit token copies from the last 64 bytes: blocks repeated within the window reach $\rho\approx0.5$, long runs approach $1/12$, at 13--48 comparisons per byte. The claim is supported for the constructed families, with every exact prediction matched, and qualified by the challenge: reuse distance beyond $W$, runs of about 2 bytes, or a very short input remove the advantage of the method that would otherwise be recommended.
 
 % Sections 1--8 end here. Count their pages before final submission.
 \clearpage
 \begin{thebibliography}{9}
-\bibitem{replace-source}
-[Replace with a real source. Give the author or organization, title, year,
-relevant section/page and URL or DOI where available.]
+\bibitem{blelloch}
+G.~E. Blelloch, \emph{Introduction to Data Compression}, Carnegie Mellon University lecture notes, 2013, Sections on run-length coding and LZ77. \url{https://www.cs.cmu.edu/afs/cs/project/pscico-guyb/realworld/www/compression.pdf}
+\bibitem{ziv77}
+J.~Ziv and A.~Lempel, ``A universal algorithm for sequential data compression,'' \emph{IEEE Transactions on Information Theory}, 23(3):337--343, 1977. doi:10.1109/TIT.1977.1055714
+\bibitem{format}
+CS5005 course staff, ``CS5005 teaching compression format'' (FORMAT.md) and supplied \texttt{codecs\_supplied.py} (decoders and bit counters), E4 support bundle, Fall 2026.
 \end{thebibliography}
-\Guide{Add a bibliography entry for each cited source. Cite reused code and established theorems. LLM responses are not authoritative algorithm references. If using BibTeX instead, include the bibliography source in the submission.}
 
 \clearpage
 \appendix
 \section{Individual contributions}
-\Guide{Each member completes their own entry using the Student 1 and Student 2 order in the released group spreadsheet and the named responsibilities in their assigned brief. Copy your assigned lead role accurately, then describe what you actually did. Explain any difference between the planned and actual work. Distinguish your technical actions on joint work. Writing or formatting alone is insufficient. Every member must understand the whole comparison.}
+\Guide{Each member completes their own entry. Pre-filled text is factual scaffolding taken from the brief and the code; replace every [Replace] with your own account and remove this note.}
 \subsection*{Student 1}
 \textbf{\StudentOneName\quad \texttt{\StudentOneRoll}}
 
-\textbf{Assigned lead responsibilities and individual or joint status:} \Fill
+\textbf{Assigned lead responsibilities and individual or joint status:} Implement RLE and its work counters; trace maximal runs and count splitting; justify reconstruction and progress; derive run-dependent size and work predictions (individual). Input design, interpretation and conclusion (joint).
 
 \textbf{Actual technical work and any difference from my assigned role:} \Fill
 
 \textbf{My specific actions on joint work:} \Fill
 
-\textbf{Code evidence with ZIP-relative paths and function names:} \Fill
+\textbf{Code evidence with ZIP-relative paths and function names:} \Path{code/rle.py: encode_rle, _stats}; \Path{code/predict.py: rle_from_segments}; \Path{code/check_all.py: check_rle_rules}. \Fill
 
-\textbf{Analysis evidence with report sections and worked-example or trace locations:} \Fill
+\textbf{Analysis evidence with report sections and worked-example or trace locations:} Section 3 (RLE trace and prediction), Section 4 (RLE argument), Section 5 (RLE cost); \Path{results/traces/WK_RUN_rle.txt}, \Path{WK_BLK_rle.txt}. \Fill
 
 \textbf{Result evidence with case IDs, file paths and personal checks:} \Fill
 
@@ -269,32 +292,29 @@ relevant section/page and URL or DOI where available.]
 \subsection*{Student 2}
 \textbf{\StudentTwoName\quad \texttt{\StudentTwoRoll}}
 
-\textbf{Assigned lead responsibilities and individual or joint status:} \Fill
+\textbf{Assigned lead responsibilities and individual or joint status:} Implement the specified LZ77 encoder and comparison counters; trace references; justify progress and search costs; analyse the distance/header challenge (individual). Input design, interpretation and conclusion (joint).
 
 \textbf{Actual technical work and any difference from my assigned role:} \Fill
 
 \textbf{My specific actions on joint work:} \Fill
 
-\textbf{Code evidence with ZIP-relative paths and function names:} \Fill
+\textbf{Code evidence with ZIP-relative paths and function names:} \Path{code/lz77.py: encode_lz77, _stats}; \Path{code/predict.py: lz77_from_segments}; \Path{code/check_all.py: check_lz77_rules, best_match_bruteforce}. \Fill
 
-\textbf{Analysis evidence with report sections and worked-example or trace locations:} \Fill
+\textbf{Analysis evidence with report sections and worked-example or trace locations:} Section 3 (LZ77 trace and prediction), Section 4 (LZ77 argument), Section 5 (LZ77 cost), Section 7.2 (challenge); \Path{results/traces/WK_RUN_lz77.txt}, \Path{WK_BLK_lz77.txt}, \Path{CH_HDR16_lz77.txt}. \Fill
 
 \textbf{Result evidence with case IDs, file paths and personal checks:} \Fill
 
 \textbf{What I personally verified or corrected:} \Fill
 
-\Guide{Code evidence covers your implementation, instrumentation, integration or independent checker. Analysis evidence identifies your prediction, correctness argument and complexity derivation. Result evidence names the cases and saved records you personally ran or inspected and explains what you checked. Include the same concise member-to-role/file/function mapping in README.md. Record material AI, external and supplied-code assistance separately in Appendix B. Separate individual reports, daily logs and exhaustive prompt transcripts are unnecessary.}
-
 \section{GenAI and external assistance}
-\Guide{Give a concise declaration of material help from tools, external code, templates and sources. Identify affected parts and what each student verified, adapted, corrected or rejected. Include supplied code. If a member used no GenAI, state that explicitly. Exhaustive prompt transcripts and daily logs are not required.}
+\Guide{Each member completes their own row honestly; the tool row below records assistance already used and must be kept accurate. Remove this note when complete.}
 \begin{tabularx}{\textwidth}{@{}lYYY@{}}
 \toprule
 Member & Tool or source & Affected parts and assistance & Personal verification or adaptation\\
 \midrule
-Student 1 & \Fill & \Fill & \Fill\\
-Student 2 & \Fill & \Fill & \Fill\\
+Both & Course-supplied \texttt{codecs\_supplied.py}, FORMAT.md & Decoders and bit counters used unchanged & \Fill\\
+Student 1 & Claude (Anthropic), via Claude Code & Drafted \Path{code/rle.py}, generators, runner, checker, prediction and plotting scripts, figures and a first draft of this report & \Fill\\
+Student 2 & Claude (Anthropic), via Claude Code & Drafted \Path{code/lz77.py} and the LZ77 prediction model (through Student 1's session) & \Fill\\
 \bottomrule
 \end{tabularx}
-\Guide{Two-student groups have one shared 5-minute presentation followed by 5 minutes of Q\&A for the group. Both members present technical content and answer individually. Weights remain 20\% shared report, 20\% individual presentation and 60\% individual Q\&A.}
 \end{document}
-

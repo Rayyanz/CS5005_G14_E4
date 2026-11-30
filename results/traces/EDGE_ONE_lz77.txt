@@ -1,0 +1,3 @@
+EDGE_ONE lz77 n=1 settings={'W': 64, 'L': 32, 'min_match': 2}
+token    1: p=0      window= 0 best_len= 0 best_d= 0 -> literal (0,0,90) cmp=0 next_p=1
+tokens=1 modeled_bits=54 (32-bit header + 22 token bits)

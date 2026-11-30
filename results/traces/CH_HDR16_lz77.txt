@@ -1,0 +1,8 @@
+CH_HDR16 lz77 n=16 settings={'W': 64, 'L': 32, 'min_match': 2}
+token    1: p=0      window= 0 best_len= 0 best_d= 0 -> literal (0,0,97) cmp=0 next_p=1
+token    2: p=1      window= 1 best_len= 0 best_d= 0 -> literal (0,0,98) cmp=1 next_p=2
+token    3: p=2      window= 2 best_len= 0 best_d= 0 -> literal (0,0,99) cmp=2 next_p=3
+token    4: p=3      window= 3 best_len= 0 best_d= 0 -> literal (0,0,100) cmp=3 next_p=4
+token    5: p=4      window= 4 best_len= 4 best_d= 4 -> match   (4,4,97) cmp=7 next_p=9
+token    6: p=9      window= 9 best_len= 7 best_d= 8 -> match   (8,7,null) cmp=18 next_p=16
+tokens=6 modeled_bits=156 (32-bit header + 124 token bits)

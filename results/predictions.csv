@@ -1,0 +1,202 @@
+case_id,method,metric,predicted,measured,measured_minus_predicted,basis
+LR_1024,rle,token_count,7,7,0,exact model from run lengths
+LR_1024,rle,modeled_bits,144,144,0,exact model from run lengths
+LR_1024,rle,byte_comparisons,1023,1023,0,exact model from run lengths
+LR_1024,rle,split_runs,2,2,0,exact model from run lengths
+LR_1024,lz77,token_count,48,48,0,"exact model (periodic segments, disjoint neighbours)"
+LR_1024,lz77,modeled_bits,1080,1080,0,"exact model (periodic segments, disjoint neighbours)"
+LR_1024,lz77,byte_comparisons,40833,40833,0,"exact model (periodic segments, disjoint neighbours)"
+LR_1024,lz77,candidate_offsets,2713,2713,0,"exact model (periodic segments, disjoint neighbours)"
+LR_1024,lz77,matched_bytes,977,977,0,"exact model (periodic segments, disjoint neighbours)"
+LR_4096,rle,token_count,19,19,0,exact model from run lengths
+LR_4096,rle,modeled_bits,336,336,0,exact model from run lengths
+LR_4096,rle,byte_comparisons,4095,4095,0,exact model from run lengths
+LR_4096,rle,split_runs,4,4,0,exact model from run lengths
+LR_4096,lz77,token_count,151,151,0,"exact model (periodic segments, disjoint neighbours)"
+LR_4096,lz77,modeled_bits,3354,3354,0,"exact model (periodic segments, disjoint neighbours)"
+LR_4096,lz77,byte_comparisons,181545,181545,0,"exact model (periodic segments, disjoint neighbours)"
+LR_4096,lz77,candidate_offsets,9305,9305,0,"exact model (periodic segments, disjoint neighbours)"
+LR_4096,lz77,matched_bytes,3945,3945,0,"exact model (periodic segments, disjoint neighbours)"
+LR_16384,rle,token_count,67,67,0,exact model from run lengths
+LR_16384,rle,modeled_bits,1104,1104,0,exact model from run lengths
+LR_16384,rle,byte_comparisons,16383,16383,0,exact model from run lengths
+LR_16384,rle,split_runs,5,5,0,exact model from run lengths
+LR_16384,lz77,token_count,527,527,0,"exact model (periodic segments, disjoint neighbours)"
+LR_16384,lz77,modeled_bits,11618,11618,0,"exact model (periodic segments, disjoint neighbours)"
+LR_16384,lz77,byte_comparisons,756841,756841,0,"exact model (periodic segments, disjoint neighbours)"
+LR_16384,lz77,candidate_offsets,33369,33369,0,"exact model (periodic segments, disjoint neighbours)"
+LR_16384,lz77,matched_bytes,15858,15858,0,"exact model (periodic segments, disjoint neighbours)"
+RB_1024,rle,token_count,1024,1024,0,exact model from run lengths
+RB_1024,rle,modeled_bits,16416,16416,0,exact model from run lengths
+RB_1024,rle,byte_comparisons,1023,1023,0,exact model from run lengths
+RB_1024,rle,split_runs,0,0,0,exact model from run lengths
+RB_1024,lz77,token_count,165,165,0,"exact model (periodic segments, disjoint neighbours)"
+RB_1024,lz77,modeled_bits,3654,3654,0,"exact model (periodic segments, disjoint neighbours)"
+RB_1024,lz77,byte_comparisons,13191,13191,0,"exact model (periodic segments, disjoint neighbours)"
+RB_1024,lz77,candidate_offsets,10120,10120,0,"exact model (periodic segments, disjoint neighbours)"
+RB_1024,lz77,matched_bytes,860,860,0,"exact model (periodic segments, disjoint neighbours)"
+RB_4096,rle,token_count,4096,4096,0,exact model from run lengths
+RB_4096,rle,modeled_bits,65568,65568,0,exact model from run lengths
+RB_4096,rle,byte_comparisons,4095,4095,0,exact model from run lengths
+RB_4096,rle,split_runs,0,0,0,exact model from run lengths
+RB_4096,lz77,token_count,734,734,0,"exact model (periodic segments, disjoint neighbours)"
+RB_4096,lz77,modeled_bits,16172,16172,0,"exact model (periodic segments, disjoint neighbours)"
+RB_4096,lz77,byte_comparisons,57350,57350,0,"exact model (periodic segments, disjoint neighbours)"
+RB_4096,lz77,candidate_offsets,46536,46536,0,"exact model (periodic segments, disjoint neighbours)"
+RB_4096,lz77,matched_bytes,3363,3363,0,"exact model (periodic segments, disjoint neighbours)"
+RB_16384,rle,token_count,16384,16384,0,exact model from run lengths
+RB_16384,rle,modeled_bits,262176,262176,0,exact model from run lengths
+RB_16384,rle,byte_comparisons,16383,16383,0,exact model from run lengths
+RB_16384,rle,split_runs,0,0,0,exact model from run lengths
+RB_16384,lz77,token_count,2933,2933,0,"exact model (periodic segments, disjoint neighbours)"
+RB_16384,lz77,modeled_bits,64550,64550,0,"exact model (periodic segments, disjoint neighbours)"
+RB_16384,lz77,byte_comparisons,230812,230812,0,"exact model (periodic segments, disjoint neighbours)"
+RB_16384,lz77,candidate_offsets,187272,187272,0,"exact model (periodic segments, disjoint neighbours)"
+RB_16384,lz77,matched_bytes,13452,13452,0,"exact model (periodic segments, disjoint neighbours)"
+WR_1024,rle,token_count,960.1,955,-5.1,"expected value, k=16 uniform"
+WR_1024,rle,modeled_bits,15393.0,15312,-81,"expected value, k=16 uniform"
+WR_1024,rle,byte_comparisons,1023,1023,0,exact: n-1
+WR_1024,lz77,modeled_bits,22560,15916,-6644,upper bound: all literals
+WR_1024,lz77,candidate_offsets,63456,44611,-18845,upper bound: one token per byte
+WR_1024_S2,rle,token_count,960.1,959,-1.1,"expected value, k=16 uniform"
+WR_1024_S2,rle,modeled_bits,15393.0,15376,-17,"expected value, k=16 uniform"
+WR_1024_S2,rle,byte_comparisons,1023,1023,0,exact: n-1
+WR_1024_S2,lz77,modeled_bits,22560,15036,-7524,upper bound: all literals
+WR_1024_S2,lz77,candidate_offsets,63456,41853,-21603,upper bound: one token per byte
+WR_1024_S3,rle,token_count,960.1,965,4.9,"expected value, k=16 uniform"
+WR_1024_S3,rle,modeled_bits,15393.0,15472,79,"expected value, k=16 uniform"
+WR_1024_S3,rle,byte_comparisons,1023,1023,0,exact: n-1
+WR_1024_S3,lz77,modeled_bits,22560,15938,-6622,upper bound: all literals
+WR_1024_S3,lz77,candidate_offsets,63456,44555,-18901,upper bound: one token per byte
+WR_1024_S4,rle,token_count,960.1,952,-8.1,"expected value, k=16 uniform"
+WR_1024_S4,rle,modeled_bits,15393.0,15264,-129,"expected value, k=16 uniform"
+WR_1024_S4,rle,byte_comparisons,1023,1023,0,exact: n-1
+WR_1024_S4,lz77,modeled_bits,22560,15960,-6600,upper bound: all literals
+WR_1024_S4,lz77,candidate_offsets,63456,44422,-19034,upper bound: one token per byte
+WR_1024_S5,rle,token_count,960.1,962,1.9,"expected value, k=16 uniform"
+WR_1024_S5,rle,modeled_bits,15393.0,15424,31,"expected value, k=16 uniform"
+WR_1024_S5,rle,byte_comparisons,1023,1023,0,exact: n-1
+WR_1024_S5,lz77,modeled_bits,22560,16004,-6556,upper bound: all literals
+WR_1024_S5,lz77,candidate_offsets,63456,44568,-18888,upper bound: one token per byte
+WR_4096,rle,token_count,3840.1,3834,-6.1,"expected value, k=16 uniform"
+WR_4096,rle,modeled_bits,61473.0,61376,-97,"expected value, k=16 uniform"
+WR_4096,rle,byte_comparisons,4095,4095,0,exact: n-1
+WR_4096,lz77,modeled_bits,90144,63700,-26444,upper bound: all literals
+WR_4096,lz77,candidate_offsets,260064,183619,-76445,upper bound: one token per byte
+WR_4096_S2,rle,token_count,3840.1,3836,-4.1,"expected value, k=16 uniform"
+WR_4096_S2,rle,modeled_bits,61473.0,61408,-65,"expected value, k=16 uniform"
+WR_4096_S2,rle,byte_comparisons,4095,4095,0,exact: n-1
+WR_4096_S2,lz77,modeled_bits,90144,62336,-27808,upper bound: all literals
+WR_4096_S2,lz77,candidate_offsets,260064,179453,-80611,upper bound: one token per byte
+WR_4096_S3,rle,token_count,3840.1,3843,2.9,"expected value, k=16 uniform"
+WR_4096_S3,rle,modeled_bits,61473.0,61520,47,"expected value, k=16 uniform"
+WR_4096_S3,rle,byte_comparisons,4095,4095,0,exact: n-1
+WR_4096_S3,lz77,modeled_bits,90144,64646,-25498,upper bound: all literals
+WR_4096_S3,lz77,candidate_offsets,260064,186251,-73813,upper bound: one token per byte
+WR_4096_S4,rle,token_count,3840.1,3821,-19.1,"expected value, k=16 uniform"
+WR_4096_S4,rle,modeled_bits,61473.0,61168,-305,"expected value, k=16 uniform"
+WR_4096_S4,rle,byte_comparisons,4095,4095,0,exact: n-1
+WR_4096_S4,lz77,modeled_bits,90144,64470,-25674,upper bound: all literals
+WR_4096_S4,lz77,candidate_offsets,260064,185542,-74522,upper bound: one token per byte
+WR_4096_S5,rle,token_count,3840.1,3845,4.9,"expected value, k=16 uniform"
+WR_4096_S5,rle,modeled_bits,61473.0,61552,79,"expected value, k=16 uniform"
+WR_4096_S5,rle,byte_comparisons,4095,4095,0,exact: n-1
+WR_4096_S5,lz77,modeled_bits,90144,63348,-26796,upper bound: all literals
+WR_4096_S5,lz77,candidate_offsets,260064,182296,-77768,upper bound: one token per byte
+WR_16384,rle,token_count,15360.1,15284,-76.1,"expected value, k=16 uniform"
+WR_16384,rle,modeled_bits,245793.0,244576,-1217,"expected value, k=16 uniform"
+WR_16384,rle,byte_comparisons,16383,16383,0,exact: n-1
+WR_16384,lz77,modeled_bits,360480,253618,-106862,upper bound: all literals
+WR_16384,lz77,candidate_offsets,1046496,736131,-310365,upper bound: one token per byte
+WR_16384_S2,rle,token_count,15360.1,15386,25.9,"expected value, k=16 uniform"
+WR_16384_S2,rle,modeled_bits,245793.0,246208,415,"expected value, k=16 uniform"
+WR_16384_S2,rle,byte_comparisons,16383,16383,0,exact: n-1
+WR_16384_S2,lz77,modeled_bits,360480,251316,-109164,upper bound: all literals
+WR_16384_S2,lz77,candidate_offsets,1046496,729213,-317283,upper bound: one token per byte
+WR_16384_S3,rle,token_count,15360.1,15330,-30.1,"expected value, k=16 uniform"
+WR_16384_S3,rle,modeled_bits,245793.0,245312,-481,"expected value, k=16 uniform"
+WR_16384_S3,rle,byte_comparisons,16383,16383,0,exact: n-1
+WR_16384_S3,lz77,modeled_bits,360480,252768,-107712,upper bound: all literals
+WR_16384_S3,lz77,candidate_offsets,1046496,733515,-312981,upper bound: one token per byte
+WR_16384_S4,rle,token_count,15360.1,15330,-30.1,"expected value, k=16 uniform"
+WR_16384_S4,rle,modeled_bits,245793.0,245312,-481,"expected value, k=16 uniform"
+WR_16384_S4,rle,byte_comparisons,16383,16383,0,exact: n-1
+WR_16384_S4,lz77,modeled_bits,360480,252782,-107698,upper bound: all literals
+WR_16384_S4,lz77,candidate_offsets,1046496,733382,-313114,upper bound: one token per byte
+WR_16384_S5,rle,token_count,15360.1,15356,-4.1,"expected value, k=16 uniform"
+WR_16384_S5,rle,modeled_bits,245793.0,245728,-65,"expected value, k=16 uniform"
+WR_16384_S5,rle,byte_comparisons,16383,16383,0,exact: n-1
+WR_16384_S5,lz77,modeled_bits,360480,250084,-110396,upper bound: all literals
+WR_16384_S5,lz77,candidate_offsets,1046496,725528,-320968,upper bound: one token per byte
+WK_RUN,rle,token_count,2,2,0,exact model from run lengths
+WK_RUN,rle,modeled_bits,64,64,0,exact model from run lengths
+WK_RUN,rle,byte_comparisons,299,299,0,exact model from run lengths
+WK_RUN,rle,split_runs,1,1,0,exact model from run lengths
+WK_RUN,lz77,token_count,14,14,0,"exact model (periodic segments, disjoint neighbours)"
+WK_RUN,lz77,modeled_bits,332,332,0,"exact model (periodic segments, disjoint neighbours)"
+WK_RUN,lz77,byte_comparisons,11858,11858,0,"exact model (periodic segments, disjoint neighbours)"
+WK_RUN,lz77,candidate_offsets,537,537,0,"exact model (periodic segments, disjoint neighbours)"
+WK_RUN,lz77,matched_bytes,287,287,0,"exact model (periodic segments, disjoint neighbours)"
+WK_BLK,rle,token_count,18,18,0,exact model from run lengths
+WK_BLK,rle,modeled_bits,320,320,0,exact model from run lengths
+WK_BLK,rle,byte_comparisons,17,17,0,exact model from run lengths
+WK_BLK,rle,split_runs,0,0,0,exact model from run lengths
+WK_BLK,lz77,token_count,8,8,0,"exact model (periodic segments, disjoint neighbours)"
+WK_BLK,lz77,modeled_bits,200,200,0,"exact model (periodic segments, disjoint neighbours)"
+WK_BLK,lz77,byte_comparisons,47,47,0,"exact model (periodic segments, disjoint neighbours)"
+WK_BLK,lz77,candidate_offsets,34,34,0,"exact model (periodic segments, disjoint neighbours)"
+WK_BLK,lz77,matched_bytes,11,11,0,"exact model (periodic segments, disjoint neighbours)"
+CH_D64,rle,token_count,4096,4096,0,exact model from run lengths
+CH_D64,rle,modeled_bits,65568,65568,0,exact model from run lengths
+CH_D64,rle,byte_comparisons,4095,4095,0,exact model from run lengths
+CH_D64,rle,split_runs,0,0,0,exact model from run lengths
+CH_D64,lz77,token_count,187,187,0,"exact model (periodic segments, disjoint neighbours)"
+CH_D64,lz77,modeled_bits,4138,4138,0,"exact model (periodic segments, disjoint neighbours)"
+CH_D64,lz77,byte_comparisons,13675,13675,0,"exact model (periodic segments, disjoint neighbours)"
+CH_D64,lz77,candidate_offsets,9888,9888,0,"exact model (periodic segments, disjoint neighbours)"
+CH_D64,lz77,matched_bytes,3910,3910,0,"exact model (periodic segments, disjoint neighbours)"
+CH_D65,rle,token_count,4096,4096,0,exact model from run lengths
+CH_D65,rle,modeled_bits,65568,65568,0,exact model from run lengths
+CH_D65,rle,byte_comparisons,4095,4095,0,exact model from run lengths
+CH_D65,rle,split_runs,0,0,0,exact model from run lengths
+CH_D65,lz77,token_count,4096,4096,0,"exact model (periodic segments, disjoint neighbours)"
+CH_D65,lz77,modeled_bits,90144,90144,0,"exact model (periodic segments, disjoint neighbours)"
+CH_D65,lz77,byte_comparisons,260064,260064,0,"exact model (periodic segments, disjoint neighbours)"
+CH_D65,lz77,candidate_offsets,260064,260064,0,"exact model (periodic segments, disjoint neighbours)"
+CH_D65,lz77,matched_bytes,0,0,0,"exact model (periodic segments, disjoint neighbours)"
+CH_SR,rle,token_count,2057,2057,0,exact model from run lengths
+CH_SR,rle,modeled_bits,32944,32944,0,exact model from run lengths
+CH_SR,rle,byte_comparisons,4095,4095,0,exact model from run lengths
+CH_SR,rle,split_runs,0,0,0,exact model from run lengths
+CH_SR,lz77,token_count,4096,3850,-246,approximate model: assumes no match across runs
+CH_SR,lz77,modeled_bits,90144,84732,-5412,approximate model: assumes no match across runs
+CH_SR,lz77,byte_comparisons,260730,245735,-14995,approximate model: assumes no match across runs
+CH_SR,lz77,candidate_offsets,260064,244323,-15741,approximate model: assumes no match across runs
+CH_SR,lz77,matched_bytes,0,246,246,approximate model: assumes no match across runs
+CH_HDR16,rle,token_count,16,16,0,exact model from run lengths
+CH_HDR16,rle,modeled_bits,288,288,0,exact model from run lengths
+CH_HDR16,rle,byte_comparisons,15,15,0,exact model from run lengths
+CH_HDR16,rle,split_runs,0,0,0,exact model from run lengths
+CH_HDR16,lz77,token_count,6,6,0,"exact model (periodic segments, disjoint neighbours)"
+CH_HDR16,lz77,modeled_bits,156,156,0,"exact model (periodic segments, disjoint neighbours)"
+CH_HDR16,lz77,byte_comparisons,31,31,0,"exact model (periodic segments, disjoint neighbours)"
+CH_HDR16,lz77,candidate_offsets,19,19,0,"exact model (periodic segments, disjoint neighbours)"
+CH_HDR16,lz77,matched_bytes,11,11,0,"exact model (periodic segments, disjoint neighbours)"
+EDGE_EMPTY,rle,token_count,0,0,0,exact model from run lengths
+EDGE_EMPTY,rle,modeled_bits,32,32,0,exact model from run lengths
+EDGE_EMPTY,rle,byte_comparisons,0,0,0,exact model from run lengths
+EDGE_EMPTY,rle,split_runs,0,0,0,exact model from run lengths
+EDGE_EMPTY,lz77,token_count,0,0,0,"exact model (periodic segments, disjoint neighbours)"
+EDGE_EMPTY,lz77,modeled_bits,32,32,0,"exact model (periodic segments, disjoint neighbours)"
+EDGE_EMPTY,lz77,byte_comparisons,0,0,0,"exact model (periodic segments, disjoint neighbours)"
+EDGE_EMPTY,lz77,candidate_offsets,0,0,0,"exact model (periodic segments, disjoint neighbours)"
+EDGE_EMPTY,lz77,matched_bytes,0,0,0,"exact model (periodic segments, disjoint neighbours)"
+EDGE_ONE,rle,token_count,1,1,0,exact model from run lengths
+EDGE_ONE,rle,modeled_bits,48,48,0,exact model from run lengths
+EDGE_ONE,rle,byte_comparisons,0,0,0,exact model from run lengths
+EDGE_ONE,rle,split_runs,0,0,0,exact model from run lengths
+EDGE_ONE,lz77,token_count,1,1,0,"exact model (periodic segments, disjoint neighbours)"
+EDGE_ONE,lz77,modeled_bits,54,54,0,"exact model (periodic segments, disjoint neighbours)"
+EDGE_ONE,lz77,byte_comparisons,0,0,0,"exact model (periodic segments, disjoint neighbours)"
+EDGE_ONE,lz77,candidate_offsets,0,0,0,"exact model (periodic segments, disjoint neighbours)"
+EDGE_ONE,lz77,matched_bytes,0,0,0,"exact model (periodic segments, disjoint neighbours)"

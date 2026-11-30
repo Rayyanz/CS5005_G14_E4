@@ -1,0 +1,3 @@
+EDGE_ONE rle n=1 settings={'max_count': 255}
+token    1: start=0      byte= 90 count=  1
+tokens=1 modeled_bits=48 (32-bit header + 16 token bits)

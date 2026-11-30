@@ -1,0 +1,30 @@
+case_id,family,size_or_setting,input_file,parameters,seed
+LR_1024,long_runs,1024,data/inputs/LR_1024.bin,"n=1024;runs=300|40|520|164;bytes=A,B,C..;W=64;L=32;rle_max=255",
+LR_4096,long_runs,4096,data/inputs/LR_4096.bin,"n=4096;runs=700|90|1200|30|1500|576;bytes=A,B,C..;W=64;L=32;rle_max=255",
+LR_16384,long_runs,16384,data/inputs/LR_16384.bin,"n=16384;runs=3000|200|5000|64|4000|1500|2620;bytes=A,B,C..;W=64;L=32;rle_max=255",
+RB_1024,repeated_blocks,1024,data/inputs/RB_1024.bin,n=1024;periods=4|6|8|12|16|24|32 cycled;segment=96B;distinct bytes per block;neighbour segments disjoint;W=64;L=32;rle_max=255,11
+RB_4096,repeated_blocks,4096,data/inputs/RB_4096.bin,n=4096;periods=4|6|8|12|16|24|32 cycled;segment=96B;distinct bytes per block;neighbour segments disjoint;W=64;L=32;rle_max=255,12
+RB_16384,repeated_blocks,16384,data/inputs/RB_16384.bin,n=16384;periods=4|6|8|12|16|24|32 cycled;segment=96B;distinct bytes per block;neighbour segments disjoint;W=64;L=32;rle_max=255,13
+WR_1024,weak_repetition,1024,data/inputs/WR_1024.bin,n=1024;alphabet=a..p (16 symbols);uniform;W=64;L=32;rle_max=255,1
+WR_1024_S2,weak_repetition_extra,1024,data/inputs/WR_1024_S2.bin,n=1024;alphabet=a..p (16 symbols);uniform;W=64;L=32;rle_max=255,2
+WR_1024_S3,weak_repetition_extra,1024,data/inputs/WR_1024_S3.bin,n=1024;alphabet=a..p (16 symbols);uniform;W=64;L=32;rle_max=255,3
+WR_1024_S4,weak_repetition_extra,1024,data/inputs/WR_1024_S4.bin,n=1024;alphabet=a..p (16 symbols);uniform;W=64;L=32;rle_max=255,4
+WR_1024_S5,weak_repetition_extra,1024,data/inputs/WR_1024_S5.bin,n=1024;alphabet=a..p (16 symbols);uniform;W=64;L=32;rle_max=255,5
+WR_4096,weak_repetition,4096,data/inputs/WR_4096.bin,n=4096;alphabet=a..p (16 symbols);uniform;W=64;L=32;rle_max=255,1
+WR_4096_S2,weak_repetition_extra,4096,data/inputs/WR_4096_S2.bin,n=4096;alphabet=a..p (16 symbols);uniform;W=64;L=32;rle_max=255,2
+WR_4096_S3,weak_repetition_extra,4096,data/inputs/WR_4096_S3.bin,n=4096;alphabet=a..p (16 symbols);uniform;W=64;L=32;rle_max=255,3
+WR_4096_S4,weak_repetition_extra,4096,data/inputs/WR_4096_S4.bin,n=4096;alphabet=a..p (16 symbols);uniform;W=64;L=32;rle_max=255,4
+WR_4096_S5,weak_repetition_extra,4096,data/inputs/WR_4096_S5.bin,n=4096;alphabet=a..p (16 symbols);uniform;W=64;L=32;rle_max=255,5
+WR_16384,weak_repetition,16384,data/inputs/WR_16384.bin,n=16384;alphabet=a..p (16 symbols);uniform;W=64;L=32;rle_max=255,1
+WR_16384_S2,weak_repetition_extra,16384,data/inputs/WR_16384_S2.bin,n=16384;alphabet=a..p (16 symbols);uniform;W=64;L=32;rle_max=255,2
+WR_16384_S3,weak_repetition_extra,16384,data/inputs/WR_16384_S3.bin,n=16384;alphabet=a..p (16 symbols);uniform;W=64;L=32;rle_max=255,3
+WR_16384_S4,weak_repetition_extra,16384,data/inputs/WR_16384_S4.bin,n=16384;alphabet=a..p (16 symbols);uniform;W=64;L=32;rle_max=255,4
+WR_16384_S5,weak_repetition_extra,16384,data/inputs/WR_16384_S5.bin,n=16384;alphabet=a..p (16 symbols);uniform;W=64;L=32;rle_max=255,5
+WK_RUN,worked_run,300,data/inputs/WK_RUN.bin,n=300;300 x 'A';W=64;L=32;rle_max=255,
+WK_BLK,worked_block,18,data/inputs/WK_BLK.bin,n=18;'uvwxyz' x 3;W=64;L=32;rle_max=255,
+CH_D64,challenge_distance,4096,data/inputs/CH_D64.bin,n=4096;64 distinct bytes repeated;distance 64 = W (control);W=64;L=32;rle_max=255,64
+CH_D65,challenge_distance,4096,data/inputs/CH_D65.bin,n=4096;65 distinct bytes repeated;distance 65 > W;W=64;L=32;rle_max=255,65
+CH_SR,challenge_short_runs,4096,data/inputs/CH_SR.bin,n=4096;runs of length uniform 1..3;random byte != previous;W=64;L=32;rle_max=255,7
+CH_HDR16,challenge_header,16,data/inputs/CH_HDR16.bin,n=16;'abcd' x 4 (short input header cost);W=64;L=32;rle_max=255,
+EDGE_EMPTY,edge_check,0,data/inputs/EDGE_EMPTY.bin,n=0;empty input;W=64;L=32;rle_max=255,
+EDGE_ONE,edge_check,1,data/inputs/EDGE_ONE.bin,n=1;single byte;W=64;L=32;rle_max=255,

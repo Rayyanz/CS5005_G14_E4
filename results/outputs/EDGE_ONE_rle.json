@@ -1,0 +1,1 @@
+{"case_id":"EDGE_ONE","method":"rle","n":1,"settings":{"max_count":255},"modeled_bits":48,"ratio":6.0,"token_format":"[byte,count]","tokens":[[90,1]],"stats":{"byte_comparisons":0,"token_count":1,"maximal_run_count":1,"split_runs":0,"extra_tokens_from_splitting":0,"max_run_length":1,"run_length_histogram":{"1":1}}}

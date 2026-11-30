@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# LaTeX build intermediates (the brief excludes them from the submission)
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc
+report/*.fls
+report/*.fdb_latexmk
+report/*.synctex.gz
+report/*.bbl
+report/*.blg
+
+# Final upload artifacts are built from the repo, not tracked
+*.zip
+CS5005_G14_E4_Report.pdf
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

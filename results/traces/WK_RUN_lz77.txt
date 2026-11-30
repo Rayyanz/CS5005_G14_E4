@@ -1,0 +1,16 @@
+WK_RUN lz77 n=300 settings={'W': 64, 'L': 32, 'min_match': 2}
+token    1: p=0      window= 0 best_len= 0 best_d= 0 -> literal (0,0,65) cmp=0 next_p=1
+token    2: p=1      window= 1 best_len= 1 best_d= 1 -> literal (0,0,65) cmp=1 next_p=2
+token    3: p=2      window= 2 best_len= 2 best_d= 2 -> match   (2,2,65) cmp=3 next_p=5
+token    4: p=5      window= 5 best_len= 5 best_d= 5 -> match   (5,5,65) cmp=15 next_p=11
+token    5: p=11     window=11 best_len=11 best_d=11 -> match   (11,11,65) cmp=66 next_p=23
+token    6: p=23     window=23 best_len=23 best_d=23 -> match   (23,23,65) cmp=276 next_p=47
+token    7: p=47     window=47 best_len=32 best_d=32 -> match   (32,32,65) cmp=1008 next_p=80
+token    8: p=80     window=64 best_len=32 best_d=32 -> match   (32,32,65) cmp=1552 next_p=113
+token    9: p=113    window=64 best_len=32 best_d=32 -> match   (32,32,65) cmp=1552 next_p=146
+token   10: p=146    window=64 best_len=32 best_d=32 -> match   (32,32,65) cmp=1552 next_p=179
+token   11: p=179    window=64 best_len=32 best_d=32 -> match   (32,32,65) cmp=1552 next_p=212
+token   12: p=212    window=64 best_len=32 best_d=32 -> match   (32,32,65) cmp=1552 next_p=245
+token   13: p=245    window=64 best_len=32 best_d=32 -> match   (32,32,65) cmp=1552 next_p=278
+token   14: p=278    window=64 best_len=22 best_d=22 -> match   (22,22,null) cmp=1177 next_p=300
+tokens=14 modeled_bits=332 (32-bit header + 300 token bits)

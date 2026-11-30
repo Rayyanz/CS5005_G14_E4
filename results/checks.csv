@@ -1,0 +1,204 @@
+case_id,method,check,passed,details
+LR_1024,input,family_properties,true,4 runs; longest 520; runs>255: 2; byte values distinct per run
+LR_1024,rle,decode_roundtrip,true,supplied decoder reproduced all 1024 bytes exactly
+LR_1024,rle,modeled_bits_recount,true,independent recount 144; supplied counter 144; saved 144
+LR_1024,rle,maximal_runs_and_split,true,7 tokens; counts 1..255; 3 continuation chunks only after full 255 chunks
+LR_1024,lz77,decode_roundtrip,true,supplied decoder reproduced all 1024 bytes exactly
+LR_1024,lz77,modeled_bits_recount,true,independent recount 1080; supplied counter 1080; saved 1080
+LR_1024,lz77,longest_match_rule,true,all 48 tokens equal brute-force longest/smallest-offset choice
+LR_4096,input,family_properties,true,6 runs; longest 1500; runs>255: 4; byte values distinct per run
+LR_4096,rle,decode_roundtrip,true,supplied decoder reproduced all 4096 bytes exactly
+LR_4096,rle,modeled_bits_recount,true,independent recount 336; supplied counter 336; saved 336
+LR_4096,rle,maximal_runs_and_split,true,19 tokens; counts 1..255; 13 continuation chunks only after full 255 chunks
+LR_4096,lz77,decode_roundtrip,true,supplied decoder reproduced all 4096 bytes exactly
+LR_4096,lz77,modeled_bits_recount,true,independent recount 3354; supplied counter 3354; saved 3354
+LR_4096,lz77,longest_match_rule,true,all 151 tokens equal brute-force longest/smallest-offset choice
+LR_16384,input,family_properties,true,7 runs; longest 5000; runs>255: 5; byte values distinct per run
+LR_16384,rle,decode_roundtrip,true,supplied decoder reproduced all 16384 bytes exactly
+LR_16384,rle,modeled_bits_recount,true,independent recount 1104; supplied counter 1104; saved 1104
+LR_16384,rle,maximal_runs_and_split,true,67 tokens; counts 1..255; 60 continuation chunks only after full 255 chunks
+LR_16384,lz77,decode_roundtrip,true,supplied decoder reproduced all 16384 bytes exactly
+LR_16384,lz77,modeled_bits_recount,true,independent recount 11618; supplied counter 11618; saved 11618
+LR_16384,lz77,longest_match_rule,true,all 527 tokens equal brute-force longest/smallest-offset choice
+RB_1024,input,family_properties,true,"max run 1; periods [4, 6, 8, 12, 16, 24, 32] all <= L=32 <= W=64"
+RB_1024,rle,decode_roundtrip,true,supplied decoder reproduced all 1024 bytes exactly
+RB_1024,rle,modeled_bits_recount,true,independent recount 16416; supplied counter 16416; saved 16416
+RB_1024,rle,maximal_runs_and_split,true,1024 tokens; counts 1..255; 0 continuation chunks only after full 255 chunks
+RB_1024,lz77,decode_roundtrip,true,supplied decoder reproduced all 1024 bytes exactly
+RB_1024,lz77,modeled_bits_recount,true,independent recount 3654; supplied counter 3654; saved 3654
+RB_1024,lz77,longest_match_rule,true,all 165 tokens equal brute-force longest/smallest-offset choice
+RB_4096,input,family_properties,true,"max run 1; periods [4, 6, 8, 12, 16, 24, 32] all <= L=32 <= W=64"
+RB_4096,rle,decode_roundtrip,true,supplied decoder reproduced all 4096 bytes exactly
+RB_4096,rle,modeled_bits_recount,true,independent recount 65568; supplied counter 65568; saved 65568
+RB_4096,rle,maximal_runs_and_split,true,4096 tokens; counts 1..255; 0 continuation chunks only after full 255 chunks
+RB_4096,lz77,decode_roundtrip,true,supplied decoder reproduced all 4096 bytes exactly
+RB_4096,lz77,modeled_bits_recount,true,independent recount 16172; supplied counter 16172; saved 16172
+RB_4096,lz77,longest_match_rule,true,all 734 tokens equal brute-force longest/smallest-offset choice
+RB_16384,input,family_properties,true,"max run 1; periods [4, 6, 8, 12, 16, 24, 32] all <= L=32 <= W=64"
+RB_16384,rle,decode_roundtrip,true,supplied decoder reproduced all 16384 bytes exactly
+RB_16384,rle,modeled_bits_recount,true,independent recount 262176; supplied counter 262176; saved 262176
+RB_16384,rle,maximal_runs_and_split,true,16384 tokens; counts 1..255; 0 continuation chunks only after full 255 chunks
+RB_16384,lz77,decode_roundtrip,true,supplied decoder reproduced all 16384 bytes exactly
+RB_16384,lz77,modeled_bits_recount,true,independent recount 64550; supplied counter 64550; saved 64550
+RB_16384,lz77,longest_match_rule,true,all 2933 tokens equal brute-force longest/smallest-offset choice
+WR_1024,input,family_properties,true,16 distinct symbols within declared alphabet a..p; max run 4
+WR_1024,rle,decode_roundtrip,true,supplied decoder reproduced all 1024 bytes exactly
+WR_1024,rle,modeled_bits_recount,true,independent recount 15312; supplied counter 15312; saved 15312
+WR_1024,rle,maximal_runs_and_split,true,955 tokens; counts 1..255; 0 continuation chunks only after full 255 chunks
+WR_1024,lz77,decode_roundtrip,true,supplied decoder reproduced all 1024 bytes exactly
+WR_1024,lz77,modeled_bits_recount,true,independent recount 15916; supplied counter 15916; saved 15916
+WR_1024,lz77,longest_match_rule,true,all 722 tokens equal brute-force longest/smallest-offset choice
+WR_1024_S2,input,family_properties,true,16 distinct symbols within declared alphabet a..p; max run 3
+WR_1024_S2,rle,decode_roundtrip,true,supplied decoder reproduced all 1024 bytes exactly
+WR_1024_S2,rle,modeled_bits_recount,true,independent recount 15376; supplied counter 15376; saved 15376
+WR_1024_S2,rle,maximal_runs_and_split,true,959 tokens; counts 1..255; 0 continuation chunks only after full 255 chunks
+WR_1024_S2,lz77,decode_roundtrip,true,supplied decoder reproduced all 1024 bytes exactly
+WR_1024_S2,lz77,modeled_bits_recount,true,independent recount 15036; supplied counter 15036; saved 15036
+WR_1024_S2,lz77,longest_match_rule,true,all 682 tokens equal brute-force longest/smallest-offset choice
+WR_1024_S3,input,family_properties,true,16 distinct symbols within declared alphabet a..p; max run 3
+WR_1024_S3,rle,decode_roundtrip,true,supplied decoder reproduced all 1024 bytes exactly
+WR_1024_S3,rle,modeled_bits_recount,true,independent recount 15472; supplied counter 15472; saved 15472
+WR_1024_S3,rle,maximal_runs_and_split,true,965 tokens; counts 1..255; 0 continuation chunks only after full 255 chunks
+WR_1024_S3,lz77,decode_roundtrip,true,supplied decoder reproduced all 1024 bytes exactly
+WR_1024_S3,lz77,modeled_bits_recount,true,independent recount 15938; supplied counter 15938; saved 15938
+WR_1024_S3,lz77,longest_match_rule,true,all 723 tokens equal brute-force longest/smallest-offset choice
+WR_1024_S4,input,family_properties,true,16 distinct symbols within declared alphabet a..p; max run 3
+WR_1024_S4,rle,decode_roundtrip,true,supplied decoder reproduced all 1024 bytes exactly
+WR_1024_S4,rle,modeled_bits_recount,true,independent recount 15264; supplied counter 15264; saved 15264
+WR_1024_S4,rle,maximal_runs_and_split,true,952 tokens; counts 1..255; 0 continuation chunks only after full 255 chunks
+WR_1024_S4,lz77,decode_roundtrip,true,supplied decoder reproduced all 1024 bytes exactly
+WR_1024_S4,lz77,modeled_bits_recount,true,independent recount 15960; supplied counter 15960; saved 15960
+WR_1024_S4,lz77,longest_match_rule,true,all 724 tokens equal brute-force longest/smallest-offset choice
+WR_1024_S5,input,family_properties,true,16 distinct symbols within declared alphabet a..p; max run 3
+WR_1024_S5,rle,decode_roundtrip,true,supplied decoder reproduced all 1024 bytes exactly
+WR_1024_S5,rle,modeled_bits_recount,true,independent recount 15424; supplied counter 15424; saved 15424
+WR_1024_S5,rle,maximal_runs_and_split,true,962 tokens; counts 1..255; 0 continuation chunks only after full 255 chunks
+WR_1024_S5,lz77,decode_roundtrip,true,supplied decoder reproduced all 1024 bytes exactly
+WR_1024_S5,lz77,modeled_bits_recount,true,independent recount 16004; supplied counter 16004; saved 16004
+WR_1024_S5,lz77,longest_match_rule,true,all 726 tokens equal brute-force longest/smallest-offset choice
+WR_4096,input,family_properties,true,16 distinct symbols within declared alphabet a..p; max run 4
+WR_4096,rle,decode_roundtrip,true,supplied decoder reproduced all 4096 bytes exactly
+WR_4096,rle,modeled_bits_recount,true,independent recount 61376; supplied counter 61376; saved 61376
+WR_4096,rle,maximal_runs_and_split,true,3834 tokens; counts 1..255; 0 continuation chunks only after full 255 chunks
+WR_4096,lz77,decode_roundtrip,true,supplied decoder reproduced all 4096 bytes exactly
+WR_4096,lz77,modeled_bits_recount,true,independent recount 63700; supplied counter 63700; saved 63700
+WR_4096,lz77,longest_match_rule,true,all 2894 tokens equal brute-force longest/smallest-offset choice
+WR_4096_S2,input,family_properties,true,16 distinct symbols within declared alphabet a..p; max run 4
+WR_4096_S2,rle,decode_roundtrip,true,supplied decoder reproduced all 4096 bytes exactly
+WR_4096_S2,rle,modeled_bits_recount,true,independent recount 61408; supplied counter 61408; saved 61408
+WR_4096_S2,rle,maximal_runs_and_split,true,3836 tokens; counts 1..255; 0 continuation chunks only after full 255 chunks
+WR_4096_S2,lz77,decode_roundtrip,true,supplied decoder reproduced all 4096 bytes exactly
+WR_4096_S2,lz77,modeled_bits_recount,true,independent recount 62336; supplied counter 62336; saved 62336
+WR_4096_S2,lz77,longest_match_rule,true,all 2832 tokens equal brute-force longest/smallest-offset choice
+WR_4096_S3,input,family_properties,true,16 distinct symbols within declared alphabet a..p; max run 3
+WR_4096_S3,rle,decode_roundtrip,true,supplied decoder reproduced all 4096 bytes exactly
+WR_4096_S3,rle,modeled_bits_recount,true,independent recount 61520; supplied counter 61520; saved 61520
+WR_4096_S3,rle,maximal_runs_and_split,true,3843 tokens; counts 1..255; 0 continuation chunks only after full 255 chunks
+WR_4096_S3,lz77,decode_roundtrip,true,supplied decoder reproduced all 4096 bytes exactly
+WR_4096_S3,lz77,modeled_bits_recount,true,independent recount 64646; supplied counter 64646; saved 64646
+WR_4096_S3,lz77,longest_match_rule,true,all 2937 tokens equal brute-force longest/smallest-offset choice
+WR_4096_S4,input,family_properties,true,16 distinct symbols within declared alphabet a..p; max run 4
+WR_4096_S4,rle,decode_roundtrip,true,supplied decoder reproduced all 4096 bytes exactly
+WR_4096_S4,rle,modeled_bits_recount,true,independent recount 61168; supplied counter 61168; saved 61168
+WR_4096_S4,rle,maximal_runs_and_split,true,3821 tokens; counts 1..255; 0 continuation chunks only after full 255 chunks
+WR_4096_S4,lz77,decode_roundtrip,true,supplied decoder reproduced all 4096 bytes exactly
+WR_4096_S4,lz77,modeled_bits_recount,true,independent recount 64470; supplied counter 64470; saved 64470
+WR_4096_S4,lz77,longest_match_rule,true,all 2929 tokens equal brute-force longest/smallest-offset choice
+WR_4096_S5,input,family_properties,true,16 distinct symbols within declared alphabet a..p; max run 3
+WR_4096_S5,rle,decode_roundtrip,true,supplied decoder reproduced all 4096 bytes exactly
+WR_4096_S5,rle,modeled_bits_recount,true,independent recount 61552; supplied counter 61552; saved 61552
+WR_4096_S5,rle,maximal_runs_and_split,true,3845 tokens; counts 1..255; 0 continuation chunks only after full 255 chunks
+WR_4096_S5,lz77,decode_roundtrip,true,supplied decoder reproduced all 4096 bytes exactly
+WR_4096_S5,lz77,modeled_bits_recount,true,independent recount 63348; supplied counter 63348; saved 63348
+WR_4096_S5,lz77,longest_match_rule,true,all 2878 tokens equal brute-force longest/smallest-offset choice
+WR_16384,input,family_properties,true,16 distinct symbols within declared alphabet a..p; max run 4
+WR_16384,rle,decode_roundtrip,true,supplied decoder reproduced all 16384 bytes exactly
+WR_16384,rle,modeled_bits_recount,true,independent recount 244576; supplied counter 244576; saved 244576
+WR_16384,rle,maximal_runs_and_split,true,15284 tokens; counts 1..255; 0 continuation chunks only after full 255 chunks
+WR_16384,lz77,decode_roundtrip,true,supplied decoder reproduced all 16384 bytes exactly
+WR_16384,lz77,modeled_bits_recount,true,independent recount 253618; supplied counter 253618; saved 253618
+WR_16384,lz77,longest_match_rule,true,all 11527 tokens equal brute-force longest/smallest-offset choice
+WR_16384_S2,input,family_properties,true,16 distinct symbols within declared alphabet a..p; max run 4
+WR_16384_S2,rle,decode_roundtrip,true,supplied decoder reproduced all 16384 bytes exactly
+WR_16384_S2,rle,modeled_bits_recount,true,independent recount 246208; supplied counter 246208; saved 246208
+WR_16384_S2,rle,maximal_runs_and_split,true,15386 tokens; counts 1..255; 0 continuation chunks only after full 255 chunks
+WR_16384_S2,lz77,decode_roundtrip,true,supplied decoder reproduced all 16384 bytes exactly
+WR_16384_S2,lz77,modeled_bits_recount,true,independent recount 251316; supplied counter 251316; saved 251316
+WR_16384_S2,lz77,longest_match_rule,true,all 11422 tokens equal brute-force longest/smallest-offset choice
+WR_16384_S3,input,family_properties,true,16 distinct symbols within declared alphabet a..p; max run 5
+WR_16384_S3,rle,decode_roundtrip,true,supplied decoder reproduced all 16384 bytes exactly
+WR_16384_S3,rle,modeled_bits_recount,true,independent recount 245312; supplied counter 245312; saved 245312
+WR_16384_S3,rle,maximal_runs_and_split,true,15330 tokens; counts 1..255; 0 continuation chunks only after full 255 chunks
+WR_16384_S3,lz77,decode_roundtrip,true,supplied decoder reproduced all 16384 bytes exactly
+WR_16384_S3,lz77,modeled_bits_recount,true,independent recount 252768; supplied counter 252768; saved 252768
+WR_16384_S3,lz77,longest_match_rule,true,all 11488 tokens equal brute-force longest/smallest-offset choice
+WR_16384_S4,input,family_properties,true,16 distinct symbols within declared alphabet a..p; max run 4
+WR_16384_S4,rle,decode_roundtrip,true,supplied decoder reproduced all 16384 bytes exactly
+WR_16384_S4,rle,modeled_bits_recount,true,independent recount 245312; supplied counter 245312; saved 245312
+WR_16384_S4,rle,maximal_runs_and_split,true,15330 tokens; counts 1..255; 0 continuation chunks only after full 255 chunks
+WR_16384_S4,lz77,decode_roundtrip,true,supplied decoder reproduced all 16384 bytes exactly
+WR_16384_S4,lz77,modeled_bits_recount,true,independent recount 252782; supplied counter 252782; saved 252782
+WR_16384_S4,lz77,longest_match_rule,true,all 11489 tokens equal brute-force longest/smallest-offset choice
+WR_16384_S5,input,family_properties,true,16 distinct symbols within declared alphabet a..p; max run 4
+WR_16384_S5,rle,decode_roundtrip,true,supplied decoder reproduced all 16384 bytes exactly
+WR_16384_S5,rle,modeled_bits_recount,true,independent recount 245728; supplied counter 245728; saved 245728
+WR_16384_S5,rle,maximal_runs_and_split,true,15356 tokens; counts 1..255; 0 continuation chunks only after full 255 chunks
+WR_16384_S5,lz77,decode_roundtrip,true,supplied decoder reproduced all 16384 bytes exactly
+WR_16384_S5,lz77,modeled_bits_recount,true,independent recount 250084; supplied counter 250084; saved 250084
+WR_16384_S5,lz77,longest_match_rule,true,all 11366 tokens equal brute-force longest/smallest-offset choice
+WK_RUN,input,family_properties,true,n=300; matches declared construction
+WK_RUN,rle,decode_roundtrip,true,supplied decoder reproduced all 300 bytes exactly
+WK_RUN,rle,modeled_bits_recount,true,independent recount 64; supplied counter 64; saved 64
+WK_RUN,rle,maximal_runs_and_split,true,2 tokens; counts 1..255; 1 continuation chunks only after full 255 chunks
+WK_RUN,lz77,decode_roundtrip,true,supplied decoder reproduced all 300 bytes exactly
+WK_RUN,lz77,modeled_bits_recount,true,independent recount 332; supplied counter 332; saved 332
+WK_RUN,lz77,longest_match_rule,true,all 14 tokens equal brute-force longest/smallest-offset choice
+WK_BLK,input,family_properties,true,n=18; matches declared construction
+WK_BLK,rle,decode_roundtrip,true,supplied decoder reproduced all 18 bytes exactly
+WK_BLK,rle,modeled_bits_recount,true,independent recount 320; supplied counter 320; saved 320
+WK_BLK,rle,maximal_runs_and_split,true,18 tokens; counts 1..255; 0 continuation chunks only after full 255 chunks
+WK_BLK,lz77,decode_roundtrip,true,supplied decoder reproduced all 18 bytes exactly
+WK_BLK,lz77,modeled_bits_recount,true,independent recount 200; supplied counter 200; saved 200
+WK_BLK,lz77,longest_match_rule,true,all 8 tokens equal brute-force longest/smallest-offset choice
+CH_D64,input,family_properties,true,period 64 with 64 distinct bytes; nearest repeat distance 64; max run 1
+CH_D64,rle,decode_roundtrip,true,supplied decoder reproduced all 4096 bytes exactly
+CH_D64,rle,modeled_bits_recount,true,independent recount 65568; supplied counter 65568; saved 65568
+CH_D64,rle,maximal_runs_and_split,true,4096 tokens; counts 1..255; 0 continuation chunks only after full 255 chunks
+CH_D64,lz77,decode_roundtrip,true,supplied decoder reproduced all 4096 bytes exactly
+CH_D64,lz77,modeled_bits_recount,true,independent recount 4138; supplied counter 4138; saved 4138
+CH_D64,lz77,longest_match_rule,true,all 187 tokens equal brute-force longest/smallest-offset choice
+CH_D65,input,family_properties,true,period 65 with 65 distinct bytes; nearest repeat distance 65; max run 1
+CH_D65,rle,decode_roundtrip,true,supplied decoder reproduced all 4096 bytes exactly
+CH_D65,rle,modeled_bits_recount,true,independent recount 65568; supplied counter 65568; saved 65568
+CH_D65,rle,maximal_runs_and_split,true,4096 tokens; counts 1..255; 0 continuation chunks only after full 255 chunks
+CH_D65,lz77,decode_roundtrip,true,supplied decoder reproduced all 4096 bytes exactly
+CH_D65,lz77,modeled_bits_recount,true,independent recount 90144; supplied counter 90144; saved 90144
+CH_D65,lz77,longest_match_rule,true,all 4096 tokens equal brute-force longest/smallest-offset choice
+CH_SR,input,family_properties,true,2057 runs; max run 3
+CH_SR,rle,decode_roundtrip,true,supplied decoder reproduced all 4096 bytes exactly
+CH_SR,rle,modeled_bits_recount,true,independent recount 32944; supplied counter 32944; saved 32944
+CH_SR,rle,maximal_runs_and_split,true,2057 tokens; counts 1..255; 0 continuation chunks only after full 255 chunks
+CH_SR,lz77,decode_roundtrip,true,supplied decoder reproduced all 4096 bytes exactly
+CH_SR,lz77,modeled_bits_recount,true,independent recount 84732; supplied counter 84732; saved 84732
+CH_SR,lz77,longest_match_rule,true,all 3850 tokens equal brute-force longest/smallest-offset choice
+CH_HDR16,input,family_properties,true,n=16; matches declared construction
+CH_HDR16,rle,decode_roundtrip,true,supplied decoder reproduced all 16 bytes exactly
+CH_HDR16,rle,modeled_bits_recount,true,independent recount 288; supplied counter 288; saved 288
+CH_HDR16,rle,maximal_runs_and_split,true,16 tokens; counts 1..255; 0 continuation chunks only after full 255 chunks
+CH_HDR16,lz77,decode_roundtrip,true,supplied decoder reproduced all 16 bytes exactly
+CH_HDR16,lz77,modeled_bits_recount,true,independent recount 156; supplied counter 156; saved 156
+CH_HDR16,lz77,longest_match_rule,true,all 6 tokens equal brute-force longest/smallest-offset choice
+EDGE_EMPTY,input,family_properties,true,n=0; matches declared construction
+EDGE_EMPTY,rle,decode_roundtrip,true,supplied decoder reproduced all 0 bytes exactly
+EDGE_EMPTY,rle,modeled_bits_recount,true,independent recount 32; supplied counter 32; saved 32
+EDGE_EMPTY,rle,maximal_runs_and_split,true,0 tokens; counts 1..255; 0 continuation chunks only after full 255 chunks
+EDGE_EMPTY,lz77,decode_roundtrip,true,supplied decoder reproduced all 0 bytes exactly
+EDGE_EMPTY,lz77,modeled_bits_recount,true,independent recount 32; supplied counter 32; saved 32
+EDGE_EMPTY,lz77,longest_match_rule,true,all 0 tokens equal brute-force longest/smallest-offset choice
+EDGE_ONE,input,family_properties,true,n=1; matches declared construction
+EDGE_ONE,rle,decode_roundtrip,true,supplied decoder reproduced all 1 bytes exactly
+EDGE_ONE,rle,modeled_bits_recount,true,independent recount 48; supplied counter 48; saved 48
+EDGE_ONE,rle,maximal_runs_and_split,true,1 tokens; counts 1..255; 0 continuation chunks only after full 255 chunks
+EDGE_ONE,lz77,decode_roundtrip,true,supplied decoder reproduced all 1 bytes exactly
+EDGE_ONE,lz77,modeled_bits_recount,true,independent recount 54; supplied counter 54; saved 54
+EDGE_ONE,lz77,longest_match_rule,true,all 1 tokens equal brute-force longest/smallest-offset choice

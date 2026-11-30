@@ -1,0 +1,1 @@
+{"case_id":"EDGE_EMPTY","method":"rle","n":0,"settings":{"max_count":255},"modeled_bits":32,"ratio":null,"token_format":"[byte,count]","tokens":[],"stats":{"byte_comparisons":0,"token_count":0,"maximal_run_count":0,"split_runs":0,"extra_tokens_from_splitting":0,"max_run_length":0,"run_length_histogram":{}}}

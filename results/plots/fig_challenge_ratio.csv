@@ -1,0 +1,9 @@
+case_id,method,metric,value
+CH_D64,rle,compression_ratio,2.000977
+CH_D65,rle,compression_ratio,2.000977
+CH_SR,rle,compression_ratio,1.005371
+CH_HDR16,rle,compression_ratio,2.25
+CH_D64,lz77,compression_ratio,0.126282
+CH_D65,lz77,compression_ratio,2.750977
+CH_SR,lz77,compression_ratio,2.585815
+CH_HDR16,lz77,compression_ratio,1.21875

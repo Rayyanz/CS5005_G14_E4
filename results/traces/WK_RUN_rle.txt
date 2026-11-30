@@ -1,0 +1,4 @@
+WK_RUN rle n=300 settings={'max_count': 255}
+token    1: start=0      byte= 65 count=255  (split chunk)
+token    2: start=255    byte= 65 count= 45  (split chunk)
+tokens=2 modeled_bits=64 (32-bit header + 32 token bits)

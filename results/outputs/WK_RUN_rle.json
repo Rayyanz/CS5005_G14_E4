@@ -1,0 +1,1 @@
+{"case_id":"WK_RUN","method":"rle","n":300,"settings":{"max_count":255},"modeled_bits":64,"ratio":0.02666666666666667,"token_format":"[byte,count]","tokens":[[65,255],[65,45]],"stats":{"byte_comparisons":299,"token_count":2,"maximal_run_count":1,"split_runs":1,"extra_tokens_from_splitting":1,"max_run_length":300,"run_length_histogram":{"300":1}}}

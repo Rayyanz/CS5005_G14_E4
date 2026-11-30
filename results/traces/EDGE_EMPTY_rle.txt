@@ -1,0 +1,3 @@
+EDGE_EMPTY rle n=0 settings={'max_count': 255}
+
+tokens=0 modeled_bits=32 (32-bit header + 0 token bits)

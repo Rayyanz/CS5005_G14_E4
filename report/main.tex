@@ -1,0 +1,300 @@
+% CS5005 Advanced Analysis of Algorithms, Fall 2026
+% Standard group report template Revision 3. Compile with pdfLaTeX.
+% Replace every guidance paragraph and placeholder. Keep section order and layout.
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{needspace}
+\let\OriginalSection\section
+\renewcommand{\section}{\Needspace{10\baselineskip}\OriginalSection}
+\let\OriginalSubsection\subsection
+\renewcommand{\subsection}{\Needspace{9\baselineskip}\OriginalSubsection}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\headheight}{15pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.15}
+\setlist[itemize]{leftmargin=*,nosep}
+\setlist[enumerate]{leftmargin=*,nosep}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small CS5005 Group Project}
+\fancyhead[R]{\small \GroupID\quad \InvestigationID}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% EDIT THESE FIELDS. Use IDs assigned by the instructor.
+\newcommand{\GroupID}{GXX}
+\newcommand{\InvestigationID}{AX}
+\newcommand{\InvestigationTitle}{Replace with the assigned investigation title}
+\newcommand{\StudentOneName}{Student One Full Name}
+\newcommand{\StudentOneRoll}{YYi-0000}
+\newcommand{\StudentTwoName}{Student Two Full Name}
+\newcommand{\StudentTwoRoll}{YYi-0000}
+\newcommand{\MethodA}{Method A}
+\newcommand{\MethodB}{Method B}
+% Guidance is visible to help you write. Replace it with completed content.
+\newcommand{\Guide}[1]{\par{\small\color{black!60}\textit{#1}}\par}
+\newcommand{\Fill}{\textit{[Replace]}}
+\newcommand{\Path}[1]{\texttt{\detokenize{#1}}}
+\begin{document}
+
+{\Large\bfseries \InvestigationTitle\par}
+\vspace{4pt}
+{\bfseries CS5005 Advanced Analysis of Algorithms\par}
+{MS Group Project Report\quad Fall 2026\par}
+\vspace{4pt}
+\begin{tabularx}{\textwidth}{@{}lYl@{}}
+\textbf{Group} & \GroupID & \textbf{Investigation:} \InvestigationID\\
+\textbf{Student 1} & \StudentOneName & \texttt{\StudentOneRoll}\\
+\textbf{Student 2} & \StudentTwoName & \texttt{\StudentTwoRoll}\\
+\end{tabularx}
+
+\Guide{This is a writing template, not a completed report. Replace all guidance, example labels and placeholders. Sections 1--8 together must occupy 6--8 pages, including this identity block, tables and figures. References and Appendices A--B are excluded. Do not add a separate cover page or change the font size, margins or one-column layout. Dates and submission instructions are on Google Classroom.}
+
+\section{Summary and question}
+\Guide{State your assigned question, the investigated methods and a precise claim with its conditions. After completing the investigation, summarize the strongest finding and its principal limitation. A claim that the program works is not enough.}
+\textbf{Assigned question:} \Fill
+
+\textbf{Investigatory claim or hypothesis:} \Fill
+
+\textbf{Conditions and scope of the claim:} \Fill
+
+\textbf{Main finding and limitation:} \Fill
+
+\section{Problem model and methods}
+\subsection{Inputs outputs and assumptions}
+\Guide{Define the problem, objective and valid input domain. Define all symbols, size parameters and units. Explain what varies and what is held fixed.}
+\begin{tabularx}{\textwidth}{@{}lYY@{}}
+\toprule
+Symbol or field & Meaning and unit & Domain or assumption\\
+\midrule
+\Fill & \Fill & \Fill\\
+\Fill & \Fill & \Fill\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Compared methods and implementation}
+\Guide{Set the method metadata commands to the exact methods or variants in your brief. Cover each method in the worked example, correctness reasoning, cost analysis and results. Describe essential decisions, data structures, preprocessing and tie-breaking. Identify supplied code and external adaptations. Cite credible algorithm and theorem sources, for example using \texttt{\textbackslash cite\{replace-source\}} \cite{replace-source}. Library routines may independently verify results but must not conceal a required core algorithm.}
+\begin{tabularx}{\textwidth}{@{}lYY@{}}
+\toprule
+Method & Variant and main decisions & Code ownership and source\\
+\midrule
+\MethodA & \Fill & \Fill\\
+\MethodB & \Fill & \Fill\\
+\bottomrule
+\end{tabularx}
+
+\section{Worked example and prediction}
+\subsection{A small stated input}
+\Guide{Give the complete input and explain why it exposes an important behaviour. Show the meaningful decisions of both methods. You may change the columns below to fit the assigned algorithms.}
+\textbf{Input and assumptions:} \Fill
+
+\begin{tabularx}{\textwidth}{@{}lYYY@{}}
+\toprule
+Step & \MethodA & \MethodB & Explanation\\
+\midrule
+\Fill & \Fill & \Fill & \Fill\\
+\Fill & \Fill & \Fill & \Fill\\
+\Fill & \Fill & \Fill & \Fill\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Manually derived quantitative prediction}
+\Guide{Derive an output quantity or operation count before comparing it with measured values. State the reasoning and any parameter dependence. Use the actual symbols defined in Section 2. Use native LaTeX mathematics such as \(T(n)\), \(S(n)\) and \(\Theta(n\log n)\) where appropriate; these examples are notation, not prescribed answers.}
+\textbf{Predicted quantity and derivation:} \Fill
+
+\textbf{Connection to the central claim:} \Fill
+
+\section{Correctness and limitations}
+\Guide{State the property being justified and its assumptions. Give a focused invariant, direct argument or other suitable reasoning, including why updates preserve the property and why termination yields the claimed result. Cite established theorems and explain applicability. Distinguish feasibility, optimality, stability or exact recovery where relevant. Finite experiments alone do not prove a universal claim.}
+\textbf{Property:} \Fill
+
+\textbf{Assumptions and argument:} \Fill
+
+\textbf{What this argument does not establish:} \Fill
+
+\section{Complexity analysis}
+\Guide{Derive the costs from the actual implementation, including preprocessing, loops, recursion, data structures and auxiliary storage. Define every parameter and state the operation model. Distinguish arithmetic-operation counts from full bit complexity where relevant. Add reasoning below the table rather than quoting bounds without a derivation.}
+\begin{tabularx}{\textwidth}{@{}lYYY@{}}
+\toprule
+Method & Preprocessing & Main computation & Auxiliary space\\
+\midrule
+\MethodA & \Fill & \Fill & \Fill\\
+\MethodB & \Fill & \Fill & \Fill\\
+\bottomrule
+\end{tabularx}
+
+\textbf{Derivation and assumptions:} \Fill
+
+\textbf{Effect of implementation choices:} \Fill
+
+\section{Experimental design}
+\subsection{Input families and completed conditions}
+\Guide{Complete all input families or workloads and sizes or settings required by your assigned brief. The core study has at least nine completed input/configuration conditions. Use prescribed values where the brief fixes them; where values are suggested, document your choices within its stated domain. Give every saved input/configuration a case ID and run every compared method on it. Distinguish core, worked, challenge and extra cases. A change of seed alone is not a new structural family.}
+\begin{tabularx}{\textwidth}{@{}lYYY@{}}
+\toprule
+Family & Generation rule & Sizes or settings & Fixed factors\\
+\midrule
+F1 & \Fill & \Fill & \Fill\\
+F2 & \Fill & \Fill & \Fill\\
+F3 & \Fill & \Fill & \Fill\\
+\bottomrule
+\end{tabularx}
+
+\Guide{Expand or adapt this inventory. Save the actual input files for every core, worked, challenge and other reported case. Include generation code, parameters and seeds as supporting material. Case IDs must match data/manifest.csv and the saved outputs and measurements. A generator alone does not satisfy the dataset requirement.}
+\begin{tabularx}{\textwidth}{@{}llYY@{}}
+\toprule
+Case ID & Family & Size or setting & Saved input file\\
+\midrule
+C01 & \Fill & \Fill & \Fill\\
+C02 & \Fill & \Fill & \Fill\\
+C03 & \Fill & \Fill & \Fill\\
+C04 & \Fill & \Fill & \Fill\\
+C05 & \Fill & \Fill & \Fill\\
+C06 & \Fill & \Fill & \Fill\\
+C07 & \Fill & \Fill & \Fill\\
+C08 & \Fill & \Fill & \Fill\\
+C09 & \Fill & \Fill & \Fill\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Measurements controls and execution}
+\Guide{Define at least two relevant measurements and their units, including computational work where practical. Follow the brief's counter rules, measurement boundaries and preprocessing requirements. State controls, environment, seeds and execution limits. Runtime is optional unless the brief expressly requires it. If reported, save five fresh timings per method/input and their median with units. Explain instrumentation overhead and what is included or excluded. Do not record a cutoff as a completed runtime or replace a required core comparison with an incomplete extra case.}
+\begin{tabularx}{\textwidth}{@{}lYY@{}}
+\toprule
+Measurement & Definition and unit & How it is obtained\\
+\midrule
+\Fill & \Fill & \Fill\\
+\Fill & \Fill & \Fill\\
+\bottomrule
+\end{tabularx}
+
+\textbf{Environment and reproducibility:} \Fill
+
+\Guide{Use the exact CSV headers below. All file paths in records and contribution evidence are relative to the submitted ZIP root. Quote CSV fields containing commas. Explain method labels, units and output JSON fields in README.md.}
+\textbf{Data manifest:} \Path{data/manifest.csv}\\
+{\small\Path{case_id,family,size_or_setting,input_file,parameters,seed}}
+
+\textbf{Measurements:} \Path{results/measurements.csv}\\
+{\small\Path{case_id,method,metric,value,unit,repeat}}
+
+\textbf{Verification outcomes:} \Path{results/checks.csv}\\
+{\small\Path{case_id,method,check,passed,details}}
+\Guide{Use one manifest row per saved input/configuration and one measurement row per observation. Seed is blank for deterministic data; repeat is blank for deterministic counts. If timing is reported, use repeats 1--5 and median. In checks.csv, passed is true or false and details identifies what was checked or any discrepancy. The independent checks run outside compared counters or timing. These are algorithm-output checks; a professional software-testing portfolio is not required.}
+
+\textbf{Controls and possible confounders:} \Fill
+
+\textbf{Execution limits and treatment of extra cases:} \Fill
+
+\section{Results and discussion}
+\subsection{Measured results and the prediction}
+\Guide{Use compact numerical summaries and readable figures. All labels, units and case IDs must be explicit. Compare the measured results with Section 3 and explain the agreement or disagreement. The table below demonstrates structure only; replace the placeholders, adapt metrics and add rows as needed. Save full measurements in results/measurements.csv and complete outputs in results/outputs/. Save required traces in results/traces/ and every output-verification outcome in results/checks.csv. Each report figure or table must identify the relevant case IDs, raw result paths and the README command used to reproduce it. Save plotted numeric values as well as the image.}
+\begin{tabularx}{\textwidth}{@{}llYY@{}}
+\toprule
+Case ID & Method & Work count with unit & Other measurement with unit\\
+\midrule
+\Fill & \MethodA & \Fill & \Fill\\
+\Fill & \MethodB & \Fill & \Fill\\
+\bottomrule
+\end{tabularx}
+
+\begin{figure}[htbp]
+\centering
+\fbox{\parbox[c][2.5cm][c]{0.91\linewidth}{\centering
+Replace this box with a legible plot using \texttt{\textbackslash includegraphics}.\\
+Show axis labels, units and a legend where needed.}}
+\caption{Replace with the measured relationship and the relevant cases.}
+\label{fig:main-result}
+\end{figure}
+\textbf{Interpretation and evidence file locations:} \Fill
+
+\subsection{Challenge case}
+\Guide{Complete the exact challenge required by your brief. Save its actual input and required outputs or traces. It may overlap a core or worked case only where the guide or assigned brief permits this; an expressly separate challenge must remain separate. State the input, prediction, observed evidence and resulting refinement. Do not force a counterexample to a correct theorem or require every method to win.}
+\textbf{Claim or assumption examined:} \Fill
+
+\textbf{Case ID and input:} \Fill
+
+\textbf{Prediction and observed result:} \Fill
+
+\textbf{Effect on the claim:} \Fill
+
+\subsection{Limitations}
+\Guide{Explain limits arising from input coverage, cost model, implementation, supplied baseline, sampling or measurement. Distinguish measured results, derived predictions and cited guarantees.}
+\Fill
+
+\section{Conclusion}
+\Guide{Answer the assigned question directly. State whether the claim is supported, qualified or rejected, why, and within which conditions. Equal performance or lack of improvement can be a valid conclusion. Do not introduce unsupported general claims.}
+\Fill
+
+% Sections 1--8 end here. Count their pages before final submission.
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{replace-source}
+[Replace with a real source. Give the author or organization, title, year,
+relevant section/page and URL or DOI where available.]
+\end{thebibliography}
+\Guide{Add a bibliography entry for each cited source. Cite reused code and established theorems. LLM responses are not authoritative algorithm references. If using BibTeX instead, include the bibliography source in the submission.}
+
+\clearpage
+\appendix
+\section{Individual contributions}
+\Guide{Each member completes their own entry using the Student 1 and Student 2 order in the released group spreadsheet and the named responsibilities in their assigned brief. Copy your assigned lead role accurately, then describe what you actually did. Explain any difference between the planned and actual work. Distinguish your technical actions on joint work. Writing or formatting alone is insufficient. Every member must understand the whole comparison.}
+\subsection*{Student 1}
+\textbf{\StudentOneName\quad \texttt{\StudentOneRoll}}
+
+\textbf{Assigned lead responsibilities and individual or joint status:} \Fill
+
+\textbf{Actual technical work and any difference from my assigned role:} \Fill
+
+\textbf{My specific actions on joint work:} \Fill
+
+\textbf{Code evidence with ZIP-relative paths and function names:} \Fill
+
+\textbf{Analysis evidence with report sections and worked-example or trace locations:} \Fill
+
+\textbf{Result evidence with case IDs, file paths and personal checks:} \Fill
+
+\textbf{What I personally verified or corrected:} \Fill
+
+\subsection*{Student 2}
+\textbf{\StudentTwoName\quad \texttt{\StudentTwoRoll}}
+
+\textbf{Assigned lead responsibilities and individual or joint status:} \Fill
+
+\textbf{Actual technical work and any difference from my assigned role:} \Fill
+
+\textbf{My specific actions on joint work:} \Fill
+
+\textbf{Code evidence with ZIP-relative paths and function names:} \Fill
+
+\textbf{Analysis evidence with report sections and worked-example or trace locations:} \Fill
+
+\textbf{Result evidence with case IDs, file paths and personal checks:} \Fill
+
+\textbf{What I personally verified or corrected:} \Fill
+
+\Guide{Code evidence covers your implementation, instrumentation, integration or independent checker. Analysis evidence identifies your prediction, correctness argument and complexity derivation. Result evidence names the cases and saved records you personally ran or inspected and explains what you checked. Include the same concise member-to-role/file/function mapping in README.md. Record material AI, external and supplied-code assistance separately in Appendix B. Separate individual reports, daily logs and exhaustive prompt transcripts are unnecessary.}
+
+\section{GenAI and external assistance}
+\Guide{Give a concise declaration of material help from tools, external code, templates and sources. Identify affected parts and what each student verified, adapted, corrected or rejected. Include supplied code. If a member used no GenAI, state that explicitly. Exhaustive prompt transcripts and daily logs are not required.}
+\begin{tabularx}{\textwidth}{@{}lYYY@{}}
+\toprule
+Member & Tool or source & Affected parts and assistance & Personal verification or adaptation\\
+\midrule
+Student 1 & \Fill & \Fill & \Fill\\
+Student 2 & \Fill & \Fill & \Fill\\
+\bottomrule
+\end{tabularx}
+\Guide{Two-student groups have one shared 5-minute presentation followed by 5 minutes of Q\&A for the group. Both members present technical content and answer individually. Weights remain 20\% shared report, 20\% individual presentation and 60\% individual Q\&A.}
+\end{document}
+

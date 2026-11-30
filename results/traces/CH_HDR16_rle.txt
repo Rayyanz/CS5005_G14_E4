@@ -1,0 +1,18 @@
+CH_HDR16 rle n=16 settings={'max_count': 255}
+token    1: start=0      byte= 97 count=  1
+token    2: start=1      byte= 98 count=  1
+token    3: start=2      byte= 99 count=  1
+token    4: start=3      byte=100 count=  1
+token    5: start=4      byte= 97 count=  1
+token    6: start=5      byte= 98 count=  1
+token    7: start=6      byte= 99 count=  1
+token    8: start=7      byte=100 count=  1
+token    9: start=8      byte= 97 count=  1
+token   10: start=9      byte= 98 count=  1
+token   11: start=10     byte= 99 count=  1
+token   12: start=11     byte=100 count=  1
+token   13: start=12     byte= 97 count=  1
+token   14: start=13     byte= 98 count=  1
+token   15: start=14     byte= 99 count=  1
+token   16: start=15     byte=100 count=  1
+tokens=16 modeled_bits=288 (32-bit header + 256 token bits)

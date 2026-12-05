@@ -36,3 +36,13 @@ slides/*.vrb
 # Slides kept local only (still required in the submission ZIP)
 slides/presentation.pdf
 slides/presentation.tex
+
+# Animated PowerPoint deck and its build scripts (local; the PDF export is what the ZIP needs)
+slides/presentation.pptx
+slides/build/
+
+# Study handouts (kept outside the repo in Project/handbook; ignored here too in case they are copied in)
+handbook/
+E4_hand_trace_handbook.*
+E4_QA_study_guide.*
+E4_summary_and_prep_prompts.*

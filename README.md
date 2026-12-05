@@ -127,6 +127,13 @@ reports `candidate_offsets`, which has no counterpart in RLE.
 | WR estimates and prediction check (Sections 3, 7.1) | all | `results/predictions.csv` | `python code/predict.py` |
 | Table 9 (challenge, Section 7.2) | CH_D64, CH_D65, CH_SR, CH_HDR16 | `results/measurements.csv`, `results/predictions.csv` (plot: `results/plots/fig_challenge_ratio.*`) | `python code/run_all.py`, `python code/predict.py` |
 | Section 3 block-segment numbers (9, 12, 19, 34 tokens) | single 96-byte segments | derived by the Section 3 rule; reproduced by `code/predict.py: lz77_from_segments([[b, 96]], 96)` | see function |
+| Slide 7 chart (`slides/presentation.pdf`) | LR_16384, RB_16384, WR_16384 | `results/plots/fig_slide_main.csv` (the deck draws a native chart from these values) | `python code/plots.py` |
+| Slide 9 table | CH_D64, CH_D65, CH_SR, CH_HDR16 | `results/measurements.csv` (same values as Table 9) | `python code/run_all.py` |
+
+The slides follow the course's two-student presentation template (10 slides, 5 minutes).
+`slides/presentation.pdf` is PowerPoint's export of the animated deck `slides/presentation.pptx`
+(the animations exist only in the .pptx, which is kept outside the ZIP).
+Presenters: Student 1 slides 2, 4, 5, 7; Student 2 slides 3, 6, 8, 9; both slides 1 and 10.
 
 ## Members, roles, files and functions
 

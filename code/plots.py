@@ -47,7 +47,9 @@ def save(fig, name, rows, header, in_report=True):
         w.writerow(header)
         w.writerows(rows)
     if in_report:
-        fig.savefig(os.path.join(FIG_DIR, name + ".pdf"), bbox_inches="tight")
+        # no timestamp, so a figure only changes in Git when its content changes
+        fig.savefig(os.path.join(FIG_DIR, name + ".pdf"), bbox_inches="tight",
+                    metadata={"CreationDate": None})
     fig.savefig(os.path.join(PLOT_DIR, name + ".png"), dpi=160, bbox_inches="tight")
     plt.close(fig)
 
@@ -135,6 +137,17 @@ def match_lengths():
          in_report=False)
 
 
+def slide_main(m, n=16384):
+    """Values plotted on slide 7 (both methods' ratio per family at size n).
+    The PowerPoint deck draws its own native chart from these numbers, so only the CSV is saved."""
+    rows = [[f"{fam}_{n}", method, "compression_ratio", m[(f"{fam}_{n}", method, "compression_ratio")]]
+            for method in ("rle", "lz77") for fam, _ in FAMILIES]
+    with open(os.path.join(PLOT_DIR, "fig_slide_main.csv"), "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["case_id", "method", "metric", "value"])
+        w.writerows(rows)
+
+
 def main():
     os.makedirs(PLOT_DIR, exist_ok=True)
     os.makedirs(FIG_DIR, exist_ok=True)
@@ -145,6 +158,7 @@ def main():
                 "byte comparisons per input byte\n(log scale)", log=True, fmt="{:.3g}")
     challenge(m)
     match_lengths()
+    slide_main(m)
     print("figures written to report/figures and results/plots")
 
 

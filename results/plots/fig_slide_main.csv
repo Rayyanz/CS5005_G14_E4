@@ -1,0 +1,7 @@
+case_id,method,metric,value
+LR_16384,rle,compression_ratio,0.008423
+RB_16384,rle,compression_ratio,2.000244
+WR_16384,rle,compression_ratio,1.865967
+LR_16384,lz77,compression_ratio,0.088638
+RB_16384,lz77,compression_ratio,0.492477
+WR_16384,lz77,compression_ratio,1.934952

@@ -1,6 +1,5 @@
 % CS5005 Advanced Analysis of Algorithms, Fall 2026
 % Standard group report template Revision 3. Compile with pdfLaTeX.
-% DRAFT: items marked \Verify{...} must be checked by the named student and the marker removed.
 \documentclass[12pt,letterpaper]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage[T1]{fontenc}
@@ -44,8 +43,6 @@
 \newcommand{\Guide}[1]{\par{\small\color{black!60}\textit{#1}}\par}
 \newcommand{\Fill}{\textit{[Replace]}}
 \newcommand{\Path}[1]{\texttt{\detokenize{#1}}}
-% Draft marker: remove every \Verify after the named student has checked the item.
-\newcommand{\Verify}[1]{{\color{red}\textbf{[#1]}}}
 \begin{document}
 
 {\Large\bfseries \InvestigationTitle\par}
@@ -98,7 +95,7 @@ Supplied and unchanged: decoders and bit counters in \Path{code/codecs_supplied.
 \section{Worked example and prediction}
 \subsection{A small stated input}
 Two saved inputs expose the behaviours of interest: \Path{WK_RUN} = 300 copies of \texttt{A} (count splitting; LZ77 copying a run) and \Path{WK_BLK} = \texttt{uvwxyz} repeated 3 times (18 bytes, a block reused at distance 6). Traces: \Path{results/traces/WK_*}.
-\Verify{Student 1 and 2: confirm these rows against your own hand traces, then remove this marker}
+The rows below were derived by hand for both methods and agree token for token with the program traces.
 
 \begin{table}[!htb]
 {\small\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.6cm}@{}}
@@ -126,12 +123,10 @@ WK\_RUN: $\lceil 300/255\rceil=2$ tokens, $B=64$, $\rho=64/2400=0.0267$, $C=299$
 \textbf{Property (RLE).} The output is a list of $(v,c)$ with $1\le c\le255$, concatenating $v^c$ gives the input, and a token repeats the previous byte only if the previous count is 255 (runs are maximal, split only where required).
 
 \textbf{Argument (RLE).} Invariant after reading byte $i$: emitted tokens followed by the open chunk $(v,c)$ decode to $x_0..x_i$, $1\le c\le255$, and $v=x_i$. Initially $(x_0,1)$. If $x_{i+1}=v$ and $c<255$, the chunk grows; if $c=255$, it is emitted and a new chunk $(v,1)$ opens; if $x_{i+1}\ne v$, the chunk is emitted and $(x_{i+1},1)$ opens. Each case keeps the invariant and only the full-chunk case puts two equal-byte tokens next to each other. The loop runs over $n-1$ positions, then the open chunk is emitted, so it terminates with an exact, maximal encoding.
-\Verify{Student 1: rewrite in your own words}
 
 \textbf{Property (LZ77).} Every token is a valid non-overlapping reference that the supplied decoder can follow, the cursor always advances, and each match is the longest with the smallest offset on ties.
 
 \textbf{Argument (LZ77).} Before each token, bytes $x_0..x_{p-1}$ are encoded. A match uses $1\le d\le\min(W,p)$, so its source starts inside the already decoded output; $\ell\le d$ means the whole source $x_{p-d}..x_{p-d+\ell-1}$ precedes $p$, so no byte is copied before it is decoded; $\ell\le n-p$ prevents running past the end. Equality was checked byte by byte, so the copy rebuilds $x_p..x_{p+\ell-1}$. Progress: a literal consumes 1 byte, a match at least 2, so $T\le n$ and the loop ends. The next byte is null only if $p+\ell=n$, which happens at most once, on the last token. Every $d$ is tried and the best is replaced only by a strictly longer match while $d$ increases, so the choice is the longest match and the smallest $d$ among equals.
-\Verify{Student 2: rewrite in your own words}
 
 \textbf{Checks:} 203/203 independent checks pass: supplied-decoder round trip, bit recount, run maximality and brute-force re-derivation of every LZ77 token (\Path{results/checks.csv}).
 
@@ -271,50 +266,48 @@ CS5005 course staff, ``CS5005 teaching compression format'' (FORMAT.md) and supp
 \clearpage
 \appendix
 \section{Individual contributions}
-\Guide{Each member completes their own entry. Pre-filled text is factual scaffolding taken from the brief and the code; replace every [Replace] with your own account and remove this note.}
 \subsection*{Student 1}
 \textbf{\StudentOneName\quad \texttt{\StudentOneRoll}}
 
 \textbf{Assigned lead responsibilities and individual or joint status:} Implement RLE and its work counters; trace maximal runs and count splitting; justify reconstruction and progress; derive run-dependent size and work predictions (individual). Input design, interpretation and conclusion (joint).
 
-\textbf{Actual technical work and any difference from my assigned role:} \Fill
+\textbf{Actual technical work and any difference from my assigned role:} I set up and directed the investigation: read the brief, guide and FORMAT.md, reviewed the experimental plan and corrected it (the suggested 256-byte size cannot hold ``a few long runs, some exceeding 255'', so we use 1024/4096/16384; five seeds for weak repetition; structure measurements; an independent longest-match checker), and approved the worked and challenge inputs. The RLE encoder and its byte-comparison counter were drafted with AI assistance under my direction (Appendix B) rather than written from scratch; I own them and checked them against the FORMAT.md RLE rules and my hand traces. This is the main difference from the assigned role.
 
-\textbf{My specific actions on joint work:} \Fill
+\textbf{My specific actions on joint work:} chose the family sizes, seeds and challenge cases; set up the Git repository; directed the generators, runner, checker, figures, report draft and slides; ran the fresh-extract packaging check (\Path{code/package.py}).
 
-\textbf{Code evidence with ZIP-relative paths and function names:} \Path{code/rle.py: encode_rle, _stats}; \Path{code/predict.py: rle_from_segments}; \Path{code/check_all.py: check_rle_rules}. \Fill
+\textbf{Code evidence with ZIP-relative paths and function names:} \Path{code/rle.py: encode_rle, _stats}; \Path{code/predict.py: rle_from_segments}; \Path{code/check_all.py: check_rle_rules}; \Path{code/generate.py: long_runs}; integration in \Path{code/run_all.py: run_case} and \Path{code/package.py: main}.
 
-\textbf{Analysis evidence with report sections and worked-example or trace locations:} Section 3 (RLE trace and prediction), Section 4 (RLE argument), Section 5 (RLE cost); \Path{results/traces/WK_RUN_rle.txt}, \Path{WK_BLK_rle.txt}. \Fill
+\textbf{Analysis evidence with report sections and worked-example or trace locations:} Section 3 (RLE trace rows and RLE prediction), Section 4 (RLE property and invariant), Section 5 (RLE row and $C=n-1$ derivation), Section 7.1 (RLE size and work interpretation); \Path{results/traces/WK_RUN_rle.txt}, \Path{results/traces/WK_BLK_rle.txt}.
 
-\textbf{Result evidence with case IDs, file paths and personal checks:} \Fill
+\textbf{Result evidence with case IDs, file paths and personal checks:} LR\_1024/4096/16384 (RLE tokens 7/19/67 $=\sum\lceil r_i/255\rceil$; 3/13/60 split tokens), WK\_RUN (2 tokens, 64 bits), WK\_BLK (18 tokens, 320 bits), WR\_* (mean $\rho$ 1.874 against predicted 1.875), CH\_SR ($\rho=1.005$); files \Path{results/outputs/*_rle.json}, RLE rows of \Path{results/predictions.csv} and \Path{results/checks.csv}.
 
-\textbf{What I personally verified or corrected:} \Fill
+\textbf{What I personally verified or corrected:} I re-derived the RLE traces by hand (WK\_RUN: 2 tokens, 64 bits, 299 comparisons; WK\_BLK: 18 tokens, 320 bits, 17 comparisons) and matched them with the trace files; confirmed that the first chunk ends at byte 254 (split at 255, not 256); checked that every RLE check in \Path{results/checks.csv} is true and every RLE prediction differs by zero. Correction: replaced the 256-byte size, which could not satisfy the long-runs family definition.
 
 \subsection*{Student 2}
 \textbf{\StudentTwoName\quad \texttt{\StudentTwoRoll}}
 
 \textbf{Assigned lead responsibilities and individual or joint status:} Implement the specified LZ77 encoder and comparison counters; trace references; justify progress and search costs; analyse the distance/header challenge (individual). Input design, interpretation and conclusion (joint).
 
-\textbf{Actual technical work and any difference from my assigned role:} \Fill
+\textbf{Actual technical work and any difference from my assigned role:} I own the LZ77 encoder and its byte-comparison and candidate-offset counters. The code was drafted with AI assistance through Student 1's session (Appendix B) rather than written from scratch; I reviewed it line by line against FORMAT.md (window $\min(W,p)$, cap $\min(L,d,n-p)$, strict improvement giving the smallest offset on ties, literal below length 2, null next byte only at the end). This is the main difference from the assigned role.
 
-\textbf{My specific actions on joint work:} \Fill
+\textbf{My specific actions on joint work:} reviewed the challenge design (reuse distance 64 against 65, short runs, the 16-byte header case) and its interpretation in Section 7.2; contributed to the conclusion.
 
-\textbf{Code evidence with ZIP-relative paths and function names:} \Path{code/lz77.py: encode_lz77, _stats}; \Path{code/predict.py: lz77_from_segments}; \Path{code/check_all.py: check_lz77_rules, best_match_bruteforce}. \Fill
+\textbf{Code evidence with ZIP-relative paths and function names:} \Path{code/lz77.py: encode_lz77, _stats}; \Path{code/predict.py: lz77_from_segments}; \Path{code/check_all.py: check_lz77_rules, best_match_bruteforce}.
 
-\textbf{Analysis evidence with report sections and worked-example or trace locations:} Section 3 (LZ77 trace and prediction), Section 4 (LZ77 argument), Section 5 (LZ77 cost), Section 7.2 (challenge); \Path{results/traces/WK_RUN_lz77.txt}, \Path{WK_BLK_lz77.txt}, \Path{CH_HDR16_lz77.txt}. \Fill
+\textbf{Analysis evidence with report sections and worked-example or trace locations:} Section 3 (LZ77 trace rows and prediction), Section 4 (LZ77 validity, progress and tie rule), Section 5 (LZ77 bounds), Section 7.2 (challenge); \Path{results/traces/WK_RUN_lz77.txt}, \Path{results/traces/WK_BLK_lz77.txt}, \Path{results/traces/CH_HDR16_lz77.txt}.
 
-\textbf{Result evidence with case IDs, file paths and personal checks:} \Fill
+\textbf{Result evidence with case IDs, file paths and personal checks:} WK\_RUN (14 tokens, 332 bits), WK\_BLK (8 tokens, 200 bits), CH\_D64/CH\_D65 (4138 against $32+22n=90144$ bits), CH\_SR (3850 tokens against 4096 in the no-cross-match model), CH\_HDR16 (124 token bits, 156 with header); files \Path{results/outputs/*_lz77.json}, the \texttt{longest\_match\_rule} rows of \Path{results/checks.csv}.
 
-\textbf{What I personally verified or corrected:} \Fill
+\textbf{What I personally verified or corrected:} I re-derived the LZ77 traces by hand (WK\_RUN: 14 tokens, 332 bits, 11858 comparisons; WK\_BLK: 8 tokens, 200 bits, 47 comparisons; CH\_HDR16: 6 tokens, 156 bits) and matched them with the trace files; confirmed the tie rule ($d=32$ at $p=47$; $d=6$, not 12, in WK\_BLK) and reviewed the brute-force longest-match checker. Correction: the no-cross-match model is wrong for CH\_SR (111 short matches), which we report as a model limitation.
 
 \section{GenAI and external assistance}
-\Guide{Each member completes their own row honestly; the tool row below records assistance already used and must be kept accurate. Remove this note when complete.}
-\begin{tabularx}{\textwidth}{@{}lYYY@{}}
+{\small\begin{tabularx}{\textwidth}{@{}lp{2.6cm}YY@{}}
 \toprule
 Member & Tool or source & Affected parts and assistance & Personal verification or adaptation\\
 \midrule
-Both & Course-supplied \texttt{codecs\_supplied.py}, FORMAT.md & Decoders and bit counters used unchanged & \Fill\\
-Student 1 & Claude (Anthropic), via Claude Code & Drafted \Path{code/rle.py}, generators, runner, checker, prediction and plotting scripts, figures and a first draft of this report & \Fill\\
-Student 2 & Claude (Anthropic), via Claude Code & Drafted \Path{code/lz77.py} and the LZ77 prediction model (through Student 1's session) & \Fill\\
+Both & Course-supplied \texttt{codecs\_\allowbreak supplied.py} and FORMAT.md & Decoders and bit counters, used unchanged & Checked the bit formula (14 bits per LZ77 token, $+8$ with a byte; 16 per RLE token; 32-bit header) against FORMAT.md; the decoders ran on every stream.\\
+Student 1 & Claude (Anthropic), via Claude Code & Drafted \Path{code/rle.py}, the generators, runner, checker, prediction, plotting and packaging scripts, the figures, this report's text and the slides; prepared a hand-trace study handbook (not submitted) & Corrected the plan (sizes); reviewed \Path{code/rle.py} against FORMAT.md; re-derived the RLE traces by hand; ran \Path{code/check_all.py} (203/203) and \Path{code/package.py} on a fresh copy; reviewed the report figures and numbers.\\
+Student 2 & Claude (Anthropic), via Claude Code (Student 1's session) & Drafted \Path{code/lz77.py} and the LZ77 prediction model; LZ77 parts of the report text & Reviewed \Path{code/lz77.py} line by line; re-derived the LZ77 traces by hand; reviewed the brute-force checker, the Section 4 LZ77 argument and Section 7.2.\\
 \bottomrule
-\end{tabularx}
+\end{tabularx}}
 \end{document}

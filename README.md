@@ -116,8 +116,10 @@ reports `candidate_offsets`, which has no counterpart in RLE.
 | Student 2 Hamza Mahmood (25I-7810) | LZ77 encoder and comparison counters; reference traces; progress and search-cost argument; distance/header challenge | `code/lz77.py: encode_lz77, _stats`; `code/predict.py: lz77_from_segments`; `code/check_all.py: check_lz77_rules, best_match_bruteforce` |
 | Joint | Input design, runner, checks, plots, interpretation | `code/generate.py`, `code/run_all.py`, `code/check_all.py: check_family, main`, `code/plots.py` |
 
-> TODO before submission: each member confirms this table matches their own Appendix A
-> entry and records any difference between assigned and actual work.
+Planned against actual work: each lead owns and has reviewed their encoder, but both encoders
+and the supporting scripts were drafted with AI assistance (Claude via Claude Code) rather than
+written from scratch. This mapping matches Appendix A of the report; Appendix B declares the
+assistance and each member's personal verification.
 
 Supplied code: `code/codecs_supplied.py` (CS5005 course staff), unchanged. AI assistance is
 declared in Appendix B of the report.

@@ -1,4 +1,5 @@
-"""Verify every saved output; writes results/checks.csv.  Joint work.
+"""Verify every saved output; writes results/checks.csv and results/summary_table.csv.
+Joint work; check_rle_rules: Student 1; check_lz77_rules, best_match_bruteforce: Student 2.
 
 Usage (from the ZIP root):  python code/check_all.py      (after run_all.py)
 
@@ -170,8 +171,27 @@ def main():
         w = csv.writer(f)
         w.writerow(["case_id", "method", "check", "passed", "details"])
         w.writerows(rows)
+    write_summary(manifest, rows)
     print(f"{len(rows)} checks, {failures} failed")
     sys.exit(1 if failures else 0)
+
+
+def write_summary(manifest, check_rows):
+    """Case-linked table of modeled size, parsing work and decoder outcome (brief, E4 p.2)."""
+    meas = {}
+    with open(os.path.join(ROOT, "results", "measurements.csv"), newline="") as f:
+        for r in csv.DictReader(f):
+            meas[(r["case_id"], r["method"], r["metric"])] = r["value"]
+    decoded = {(r[0], r[1]): r[3] for r in check_rows if r[2] == "decode_roundtrip"}
+    cols = ["token_count", "modeled_bits", "compression_ratio", "byte_comparisons"]
+    with open(os.path.join(ROOT, "results", "summary_table.csv"), "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["case_id", "family", "n", "method"] + cols + ["decoder_roundtrip_passed"])
+        for m in manifest:
+            for method in ("rle", "lz77"):
+                key = (m["case_id"], method)
+                w.writerow([m["case_id"], m["family"], m["size_or_setting"], method]
+                           + [meas.get(key + (c,), "") for c in cols] + [decoded.get(key, "")])
 
 
 if __name__ == "__main__":

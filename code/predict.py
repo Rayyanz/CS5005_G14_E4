@@ -1,10 +1,14 @@
-"""Analytic predictions from the construction metadata only.  Joint work.
+"""Analytic predictions from the construction metadata only.
+RLE part: Student 1 (rle_from_segments). LZ77 part: Student 2 (lz77_from_segments).
 
 Usage (from the ZIP root):  python code/predict.py   (after run_all.py, to add measured values)
 
 Inputs are described by segments [b, S] (see generate.py): a block of b pairwise
-distinct bytes repeated over S bytes, consecutive segments with disjoint bytes and
-(for the exact model) every non-final segment at least W bytes long.
+distinct bytes repeated over S bytes. The exact LZ77 model needs that no source
+byte inside the window ever equals the current byte unless it lies in the same
+segment at a multiple of b. RB guarantees this with disjoint neighbouring segments
+of 96 >= W bytes; LR guarantees it because every run uses a different byte value
+(so short LR runs, e.g. 30 bytes, are still exact).
 
 RLE (Student 1).  Inside a segment with b >= 2 every byte differs from its
 neighbour, so each byte is its own run; a b = 1 segment is one maximal run of S.
@@ -21,7 +25,10 @@ plus one if the match is stopped by the segment end.
 This recurrence is evaluated over p using only (b, S) - it never reads the bytes.
 
 Weak repetition (random over k = 16 symbols): RLE expected tokens
-1 + (n - 1)(1 - 1/k); LZ77 only a bound: at most 32 + 22 n bits (all literals).
+1 + (n - 1)(1 - 1/k). LZ77: at most 32 + 22 n bits (all literals), and an
+estimate of the literal fraction of tokens: a given offset gives a 2-byte match
+with probability 1/k^2 = 1/256, so a cursor with a full window finds none among
+64 offsets with probability (1 - 1/256)^64 ~ 0.78 (independence assumed).
 """
 import csv
 import json
@@ -106,6 +113,11 @@ def main():
             preds.append(("lz77", "modeled_bits", 32 + 22 * n, "upper bound: all literals"))
             preds.append(("lz77", "candidate_offsets", sum(min(W, p) for p in range(n)),
                           "upper bound: one token per byte"))
+            preds.append(("lz77", "literal_fraction", round((1 - 1 / 256) ** W, 3),
+                          "estimate: no 2-byte match among W offsets"))
+            lit, tok = measured.get((cid, "lz77", "literal_tokens")), measured.get((cid, "lz77", "token_count"))
+            if lit and tok:
+                measured[(cid, "lz77", "literal_fraction")] = f"{float(lit) / float(tok):.3f}"
         for method, metric, pv, basis in preds:
             mv = measured.get((cid, method, metric), "")
             diff = ""
@@ -118,7 +130,9 @@ def main():
         w.writerows(rows)
     exact = [r for r in rows if r[6].startswith("exact model") and r[4] != ""]
     off = [r for r in exact if float(r[5]) != 0]
-    print(f"{len(rows)} predictions; {len(exact)} exact-model rows, {len(off)} disagree")
+    non_edge = [r for r in exact if not r[0].startswith("EDGE_")]
+    print(f"{len(rows)} predictions; {len(exact)} exact-model rows "
+          f"({len(non_edge)} excluding edge inputs), {len(off)} disagree")
     for r in off:
         print("  DISAGREE", r)
 

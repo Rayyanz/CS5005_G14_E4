@@ -40,12 +40,14 @@ def style(ax):
     ax.set_axisbelow(True)
 
 
-def save(fig, name, rows, header):
+def save(fig, name, rows, header, in_report=True):
+    """Save plotted values (CSV) and a PNG; the PDF goes to report/figures only if the report uses it."""
     with open(os.path.join(PLOT_DIR, name + ".csv"), "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(header)
         w.writerows(rows)
-    fig.savefig(os.path.join(FIG_DIR, name + ".pdf"), bbox_inches="tight")
+    if in_report:
+        fig.savefig(os.path.join(FIG_DIR, name + ".pdf"), bbox_inches="tight")
     fig.savefig(os.path.join(PLOT_DIR, name + ".png"), dpi=160, bbox_inches="tight")
     plt.close(fig)
 
@@ -106,7 +108,7 @@ def challenge(m):
     ax.legend(frameon=False, fontsize=7.5, loc="upper right")
     style(ax)
     fig.tight_layout()
-    save(fig, "fig_challenge_ratio", rows, ["case_id", "method", "metric", "value"])
+    save(fig, "fig_challenge_ratio", rows, ["case_id", "method", "metric", "value"], in_report=False)
 
 
 def match_lengths():
@@ -129,7 +131,8 @@ def match_lengths():
         style(ax)
     axes[0].set_ylabel("LZ77 match tokens")
     fig.tight_layout()
-    save(fig, "fig_lz77_match_lengths", rows, ["case_id", "method", "kind", "value", "count"])
+    save(fig, "fig_lz77_match_lengths", rows, ["case_id", "method", "kind", "value", "count"],
+         in_report=False)
 
 
 def main():

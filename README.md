@@ -14,9 +14,9 @@ Group G14: Student 1 Muhammad Rayyan (26I-7827), Student 2 Hamza Mahmood (25I-78
 ```
 python code/generate.py     # rewrites data/inputs/*.bin, data/manifest.csv, data/generation_settings.json
 python code/run_all.py      # encodes every case with both methods -> results/outputs, measurements.csv, structure.csv, traces
-python code/check_all.py    # decodes with the supplied decoders + independent checks -> results/checks.csv (exit 1 on any failure)
+python code/check_all.py    # decodes with the supplied decoders + independent checks -> results/checks.csv, results/summary_table.csv (exit 1 on any failure)
 python code/predict.py      # analytic predictions vs measured -> results/predictions.csv
-python code/plots.py        # figures -> report/figures/*.pdf, results/plots/*.png + plotted values *.csv
+python code/plots.py        # report figures -> report/figures/*.pdf; all plots -> results/plots/*.png + plotted values *.csv
 cd report && pdflatex -interaction=nonstopmode -halt-on-error main.tex && pdflatex -interaction=nonstopmode -halt-on-error main.tex
 ```
 
@@ -27,8 +27,8 @@ The saved inputs are the reference data; `generate.py` reproduces them byte for 
 
 **Reproduce one report result (worked example WK_RUN):**
 `python code/run_all.py` then open `results/traces/WK_RUN_rle.txt` (2 tokens, 64 bits) and
-`results/traces/WK_RUN_lz77.txt` (14 tokens, 332 bits); `results/predictions.csv` rows for
-`WK_RUN` show measured minus predicted = 0.
+`results/traces/WK_RUN_lz77.txt` (14 tokens, 332 bits); then `python code/predict.py`, which
+rewrites `results/predictions.csv`: its `WK_RUN` rows show measured minus predicted = 0.
 
 ## Layout
 
@@ -49,6 +49,7 @@ The saved inputs are the reference data; `generate.py` reproduces them byte for 
 | `results/measurements.csv` | One row per observation |
 | `results/structure.csv` | Distributions: RLE run lengths, LZ77 match lengths and offsets |
 | `results/checks.csv` | All verification outcomes |
+| `results/summary_table.csv` | One row per case and method: tokens, modeled bits, ratio, byte comparisons, decoder round-trip outcome |
 | `results/predictions.csv` | Predicted vs measured values |
 | `results/traces/` | Token-by-token logs for WK_*, CH_HDR16, EDGE_* |
 | `results/plots/` | PNG copies and the numeric values behind every figure |
@@ -97,16 +98,35 @@ needs), `modeled_bits` (supplied counter, includes the 32-bit header), `ratio` (
 Both methods' `byte_comparisons` use the same unit: one byte-equality test. LZ77 also
 reports `candidate_offsets`, which has no counterpart in RLE.
 
+### Other result files
+
+- `results/checks.csv`: `method` is `rle`, `lz77`, or `input` (checks on the saved input itself).
+  Check names: `family_properties` (input matches its family definition and construction metadata),
+  `decode_roundtrip` (supplied decoder reproduces every byte), `modeled_bits_recount` (independent
+  field-width recount = supplied counter = saved value), `maximal_runs_and_split` (RLE),
+  `longest_match_rule` (LZ77, brute-force re-derivation of every token).
+- `results/predictions.csv`: `case_id,method,metric,predicted,measured,measured_minus_predicted,basis`.
+  `basis` is one of: `exact model ...` (rules of report Section 3 evaluated over the construction
+  parameters), `approximate model ...` (CH_SR, assumes no match across runs), `expected value ...`
+  (RLE on WR), `estimate ...` (LZ77 literal fraction on WR, (255/256)^64), `upper bound ...`, `exact: n-1`.
+  The metric `literal_fraction` (WR only) is literal_tokens / token_count, computed by `predict.py`.
+- `results/structure.csv`: `case_id,method,kind,value,count`, where `kind` is `run_length` (RLE,
+  maximal runs before splitting), `match_length` or `offset` (LZ77 match tokens only).
+- `results/summary_table.csv`: `case_id,family,n,method,token_count,modeled_bits,compression_ratio,
+  byte_comparisons,decoder_roundtrip_passed`.
+
 ## Figure/table to evidence map
 
 | Report item | Cases | Source file(s) | Command |
 |---|---|---|---|
-| Table 1 (core results, Section 7.1) | LR_*, RB_*, WR_* (core) | `results/measurements.csv` | `python code/run_all.py` |
+| Table 3 (hand traces, Section 3) | WK_RUN, WK_BLK | `results/traces/WK_*` | `python code/run_all.py` |
+| Tables 5-6 (families, case inventory, Section 6) | all 29 | `data/manifest.csv`, `data/generation_settings.json` | `python code/generate.py` |
+| Table 8 (core results, Section 7.1) | LR_*, RB_*, WR_* (core) | `results/summary_table.csv` (from `results/measurements.csv` and `results/checks.csv`) | `python code/run_all.py`, `python code/check_all.py` |
 | Figure 1 (ratio and work by family) | the same | `results/plots/fig_ratio_by_family.csv`, `fig_work_by_family.csv` | `python code/plots.py` |
-| Table 2 (challenge, Section 7.2) | CH_D64, CH_D65, CH_SR, CH_HDR16 | `results/measurements.csv`, `results/predictions.csv` (plot: `results/plots/fig_challenge_ratio.*`) | `python code/run_all.py`, `python code/predict.py` |
-| Match-length counts quoted in Section 7.1 | LR_4096, RB_4096, WR_4096 | `results/structure.csv` (plot: `results/plots/fig_lz77_match_lengths.*`) | `python code/plots.py` |
-| Section 3 trace table | WK_RUN, WK_BLK | `results/traces/WK_*` | `python code/run_all.py` |
-| Prediction check (Section 7.1) | all | `results/predictions.csv` | `python code/predict.py` |
+| Structure paragraph (Section 7.1) | LR_*, RB_*, WR_*, CH_D64 | `results/structure.csv` (plot: `results/plots/fig_lz77_match_lengths.*`) | `python code/run_all.py` |
+| WR estimates and prediction check (Sections 3, 7.1) | all | `results/predictions.csv` | `python code/predict.py` |
+| Table 9 (challenge, Section 7.2) | CH_D64, CH_D65, CH_SR, CH_HDR16 | `results/measurements.csv`, `results/predictions.csv` (plot: `results/plots/fig_challenge_ratio.*`) | `python code/run_all.py`, `python code/predict.py` |
+| Section 3 block-segment numbers (9, 12, 19, 34 tokens) | single 96-byte segments | derived by the Section 3 rule; reproduced by `code/predict.py: lz77_from_segments([[b, 96]], 96)` | see function |
 
 ## Members, roles, files and functions
 
@@ -114,7 +134,7 @@ reports `candidate_offsets`, which has no counterpart in RLE.
 |---|---|---|
 | Student 1 Muhammad Rayyan (26I-7827) | RLE encoder and work counters; traces of maximal runs and count splitting; reconstruction/progress argument; run-dependent size and work predictions | `code/rle.py: encode_rle, _stats`; `code/predict.py: rle_from_segments`; `code/check_all.py: check_rle_rules` |
 | Student 2 Hamza Mahmood (25I-7810) | LZ77 encoder and comparison counters; reference traces; progress and search-cost argument; distance/header challenge | `code/lz77.py: encode_lz77, _stats`; `code/predict.py: lz77_from_segments`; `code/check_all.py: check_lz77_rules, best_match_bruteforce` |
-| Joint | Input design, runner, checks, plots, interpretation | `code/generate.py`, `code/run_all.py`, `code/check_all.py: check_family, main`, `code/plots.py` |
+| Joint | Input design, runner, checks, plots, packaging, interpretation | `code/generate.py` (Student 1 led `long_runs`), `code/run_all.py`, `code/check_all.py: check_family, write_summary, main`, `code/plots.py`, `code/package.py` |
 
 Planned against actual work: each lead owns and has reviewed their encoder, but both encoders
 and the supporting scripts were drafted with AI assistance (Claude via Claude Code) rather than

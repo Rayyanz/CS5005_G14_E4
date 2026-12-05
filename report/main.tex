@@ -12,6 +12,7 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage{fancyhdr}
 \usepackage{needspace}
+\usepackage{float}
 \let\OriginalSection\section
 \renewcommand{\section}{\Needspace{10\baselineskip}\OriginalSection}
 \let\OriginalSubsection\subsection
@@ -59,128 +60,168 @@
 \section{Summary and question}
 \textbf{Assigned question:} How do runs and repeated multi-byte blocks affect modeled size and encoding work in run-length encoding (RLE) and non-overlapping LZ77?
 
-\textbf{Investigatory claim:} Under the course size model, RLE's size is set by the number of maximal runs and its work by $n$ alone; LZ77's size is set by how many bytes each token copies from the last $W=64$ bytes, and its work by the window. Hence (i) long single-byte runs favour RLE in \emph{both} size and work; (ii) multi-byte blocks repeated within $W$ favour LZ77, while RLE expands them to $\approx2\times$; (iii) weakly repetitive data expands under both.
+\textbf{Investigatory claim or hypothesis:} We test the recommendation ``RLE for runs, LZ77 for repeated blocks''. Our claim is that it holds only through two different mechanisms: RLE's size is set by the number of maximal runs and its work by $n$ alone; LZ77's size is set by how many bytes each token copies from the last $W=64$ bytes, and its work by the window. Hence (i) long single-byte runs favour RLE in size and work; (ii) multi-byte blocks favour LZ77 only if they recur within $W$, while RLE expands them to $\approx2\times$; (iii) weakly repetitive data expands under both.
 
-\textbf{Conditions and scope:} the brief's modeled bit format (Section 2), $W=64$, $L=32$, greedy longest match with naive search, no entropy coding; work is byte comparisons, not time.
+\textbf{Conditions and scope of the claim:} the brief's modeled bit format, $W=64$, $L=32$, greedy longest match, naive search, no entropy coding; work is byte comparisons, not time.
 
-\textbf{Main finding and limitation:} (i)--(iii) hold on every core case, and all 121 exact predictions equal the measurements. The recommendation ``LZ77 for repeated blocks, RLE for runs'' needs conditions: a reuse distance of 65 instead of 64 bytes takes LZ77 from ratio 0.126 to 2.751, and 2-byte runs leave RLE at 1.005 (no saving). Evidence: synthetic inputs, one $(W,L)$.
+\textbf{Main finding and limitation:} (i)--(iii) hold on every core case; the derived rules reproduce every exact token, bit and comparison count (103 values, excluding edge inputs). Outside its conditions the recommendation fails: at reuse distance 65 instead of 64, LZ77 goes from $\rho=0.126$ to 2.751; runs of 1--3 bytes leave RLE at 1.005; on 16 bytes the header cancels LZ77's saving. Synthetic inputs, one $(W,L)$.
 
 \section{Problem model and methods}
 \subsection{Inputs outputs and assumptions}
-Each method turns a byte string into tokens that the supplied decoder must rebuild exactly. Fixed: token formats, $W$, $L$, header, tie rule. Varied: $n$ and the input family.
 
-{\small\begin{tabularx}{\textwidth}{@{}lYY@{}}
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lll@{}}
 \toprule
 Symbol & Meaning and unit & Domain or assumption\\
 \midrule
-$n$; $r_i$; $b$ & input length; $i$-th maximal run; repeated block length (bytes) & $0\le n<2^{32}$; $\sum r_i=n$; $b\le L$ in RB\\
-$W, L$ & LZ77 window and maximum match (bytes) & fixed $W=64$, $L=32$\\
-$T$; $C$ & tokens emitted; byte comparisons (one equality test) & $T\le n$; same unit for both methods\\
-$B$; $\rho$ & modeled bits incl.\ 32-bit header; ratio $B/(8n)$ & supplied counters; $\rho<1$ saves, undefined at $n=0$\\
+$n$; $r_i$; $b$ & input length; $i$-th run; block length = reuse distance (bytes) & $n<2^{32}$; $b\le L$ in RB\\
+$W, L$ & LZ77 window, maximum match (bytes) & fixed $W=64$, $L=32$\\
+$T$; $C$ & tokens; byte comparisons (one equality test) & same unit, both methods\\
+$B$; $\rho$ & modeled bits incl.\ 32-bit header; $B/(8n)$ & supplied counters; $n>0$\\
 \bottomrule
-\end{tabularx}}
+\end{tabular}
+\caption{Symbols. The decoder must rebuild the input exactly; varied: $n$ and family.}
+\label{tab:symbols}
+\end{table}
 
 \subsection{Compared methods and implementation}
-{\small\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.6cm}@{}}
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.5cm}@{}}
 \toprule
 Method & Variant and main decisions & Code ownership and source\\
 \midrule
-\MethodA & Single left-to-right scan; emits $(\text{byte},\text{count})$ for each maximal run; a run longer than 255 is cut into chunks of 255 and a remainder. Token = 8+8 bits. & \Path{code/rle.py: encode_rle} (Student 1). Format from the course FORMAT.md \cite{format}.\\
-\MethodB & At cursor $p$ try every $d=1..\min(W,p)$ with length cap $\min(L,d,n-p)$ (length $\le d$: no overlap); keep a strictly longer match only, so ties go to the smallest $d$; literal $(0,0,x)$ if best $<2$, else $(d,\ell,\text{next})$, next absent only at the end. Token $1+7+6$ bits, $+8$ with a byte. & \Path{code/lz77.py: encode_lz77} (Student 2), after \cite{ziv77,blelloch}.\\
+\MethodA & One left-to-right scan; $(\text{byte},\text{count})$ per maximal run; runs over 255 cut into chunks of 255 and a remainder. Token 8+8 bits. & \Path{code/rle.py: encode_rle} (Student 1); FORMAT.md \cite{format}.\\
+\MethodB & Try every $d\le\min(W,p)$ with cap $\min(L,d,n-p)$ ($\ell\le d$: no overlap); keep only strictly longer matches (ties: smallest $d$); literal $(0,0,x)$ if best $<2$, else $(d,\ell,\text{next})$. Token $1+7+6$ bits, $+8$ with a byte. & \Path{code/lz77.py: encode_lz77} (Student 2), after \cite{ziv77,blelloch}.\\
 \bottomrule
-\end{tabularx}}
-
-Supplied and unchanged: decoders and bit counters in \Path{code/codecs_supplied.py} \cite{format}; field widths $\lceil\log_2 65\rceil=7$ and $\lceil\log_2 33\rceil=6$ bits.
+\end{tabularx}
+\caption{Compared methods. Supplied and unchanged: decoders and bit counters (\Path{code/codecs_supplied.py}) \cite{format}; field widths $\lceil\log_2 65\rceil=7$, $\lceil\log_2 33\rceil=6$.}
+\label{tab:methods}
+\end{table}
 
 \section{Worked example and prediction}
 \subsection{A small stated input}
-Two saved inputs expose the behaviours of interest: \Path{WK_RUN} = 300 copies of \texttt{A} (count splitting; LZ77 copying a run) and \Path{WK_BLK} = \texttt{uvwxyz} repeated 3 times (18 bytes, a block reused at distance 6). Traces: \Path{results/traces/WK_*}.
-The rows below were derived by hand for both methods and agree token for token with the program traces.
+\textbf{Input and assumptions:} \Path{WK_RUN} = 300 copies of \texttt{A} (count splitting; LZ77 copying a run) and \Path{WK_BLK} = \texttt{uvwxyz} repeated 3 times (18 bytes, a block reused at distance 6); positions are 0-indexed. Table~\ref{tab:trace} was derived by hand and agrees token for token with \Path{results/traces/WK_*}.
 
-\begin{table}[!htb]
-{\small\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.6cm}@{}}
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.6cm}@{}}
 \toprule
 Input & \MethodA\ tokens & \MethodB\ tokens $(d,\ell,\text{next})$ & Explanation\\
 \midrule
-WK\_RUN & (A,255) at byte 255 the chunk is full, so it is emitted; (A,45) & $p{=}0$: literal; $p{=}1$: only $d{=}1$, $\ell\le d=1<2$, literal; $p{=}2$: (2,2,A); $p{=}5$: (5,5,A); $p{=}11$: (11,11,A); $p{=}23$: (23,23,A); $p{=}47$..245: seven (32,32,A); $p{=}278$: (22,22,null) & LZ77 cannot copy a run faster than ``length $\le$ offset'' allows: each match roughly doubles the copied prefix until $L$ caps it; ties pick the smallest $d$, i.e.\ $d=32$.\\
-WK\_BLK & 18 tokens $(x,1)$: no two neighbouring bytes are equal & six literals \texttt{u}..\texttt{z}; $p{=}6$: (6,6,\texttt{u}); $p{=}13$: (6,5,null) & At $p{=}13$, $d=12$ also matches but gives the same 5 bytes (capped by $n-p$); the smaller $d=6$ wins the tie.\\
+WK\_RUN & (A,255), emitted on reading byte 255 (it covers bytes 0--254); (A,45) & $p{=}0,1$: literals ($\ell\le d=1<2$ at $p{=}1$); $p{=}2,5,11,23$: $(p,p,\mathrm{A})$; $p{=}47$..245: seven (32,32,A); $p{=}278$: (22,22,null) & $\ell\le d$: copies at most double until $L$; ties: smallest $d$ (32)\\
+WK\_BLK & 18 tokens $(x,1)$: no equal neighbours & literals \texttt{u}..\texttt{z}; $p{=}6$: (6,6,\texttt{u}); $p{=}13$: (6,5,null) & $d=12$ also gives 5; $d=6$ wins\\
 \bottomrule
-\end{tabularx}}
+\end{tabularx}
+\caption{Hand traces of the worked inputs.}
+\label{tab:trace}
 \end{table}
 
 \subsection{Manually derived quantitative prediction}
 \textbf{RLE (Student 1).} A maximal run of $r$ bytes costs $\lceil r/255\rceil$ tokens, so
 \[ B_{\text{RLE}} = 32 + 16\sum_i \lceil r_i/255\rceil,\qquad C_{\text{RLE}} = n-1 . \]
-WK\_RUN: $\lceil 300/255\rceil=2$ tokens, $B=64$, $\rho=64/2400=0.0267$, $C=299$. WK\_BLK: 18 runs of 1, $B=32+288=320$, $\rho=2.22$. If all runs are $\le255$ with mean $\bar r$, $\rho\approx 2/\bar r$: RLE saves space only when $\bar r>2$. The best case is $16$ bits per 255 bytes, $\rho\to 0.0078$.
+WK\_RUN: $\lceil 300/255\rceil=2$ tokens, $B=64$, $\rho=0.0267$, $C=299$. WK\_BLK: 18 runs of 1, $B=320$, $\rho=2.22$. With runs $\le255$ of mean $\bar r$, $\rho\approx 2/\bar r$: RLE saves only if $\bar r>2$; the best case is $16/(8\cdot255)=0.0078$. Random bytes over 16 symbols: $1+(n-1)(1-1/16)$ tokens, $\rho\approx1.875$.
 
-\textbf{LZ77 (Student 2).} In a run with no usable history the best length equals the bytes already seen ($\ell\le d$), so matches grow $2,5,11,23$ and then stay at $L=32$ with $d=32$, covering 33 bytes per token. A run of $r\ge47$ bytes therefore needs $6+\lceil(r-47)/33\rceil$ tokens. WK\_RUN: $6+\lceil253/33\rceil=14$ tokens, $B=32+13\cdot22+14=332$, $\rho=0.138$. WK\_BLK: 6 literals, one 6-byte match, one final match: $B=32+7\cdot22+14=200$. A block of $b\le L$ repeated at distance $b$ costs about $b$ literals, then one token per 33 bytes; hence $\rho\ge22/264=1/12$ on long inputs.
+\textbf{LZ77 runs (Student 2).} With no usable history the best length equals the bytes already seen ($\ell\le d\le p$), so matches grow $2,5,11,23$ (cursor $p'=2p+1$), then stay at $L=32$ with $d=32$, 33 bytes per token: a run of $r\ge47$ bytes needs $6+\lceil(r-47)/33\rceil$ tokens. WK\_RUN: 14 tokens, $B=32+13\cdot22+14=332$, $\rho=0.138$. WK\_BLK: 6 literals, one 6-byte match and a final match: $B=200$.
 
-\textbf{Work prediction.} A steady LZ77 token in a run tries 64 offsets and each matches to its cap: $C=\sum_{d=1}^{64}\min(32,d)=1552$ comparisons per 33 bytes ($\approx47$ per byte, against RLE's 1); a literal with a full window costs $\ge64$. \textbf{Connection to the claim:} these formulas separate the sources of saving (run length vs.\ copy length within $W$) and predict where each fails. \Path{code/predict.py} evaluates them from the saved construction parameters only, never from encoder output.
+\textbf{LZ77 blocks and reuse distance.} In a segment built from a block of $b\le L$ distinct bytes, a source byte equals $x_p$ only at offsets that are multiples of $b$, and the copy can at most double; so after $b$ literals the matches have lengths $b,2b,4b,\dots$ up to $L$, then 33 bytes per token. A 96-byte segment costs 9, 12, 19, 34 tokens for $b=4,8,16,32$ ($\rho$ per segment 0.25, 0.33, 0.53, 0.96): a longer reuse distance means more literals. Longer segments amortise them ($b=8$: $\rho=0.33,0.15,0.10$ for 96, 384, 1536 bytes), towards the floor $22/264=1/12$ that long inputs cannot beat (a token covers at most 33 bytes). For $d>W$ no offset reaches the copy: all literals, $\rho\to2.75$. Random bytes over 16 symbols: an offset gives a 2-byte match with probability $1/256$, so a cursor finds none among 64 offsets with probability $(255/256)^{64}\approx0.78$: about 78\% literals.
 
-
+\textbf{Work.} A steady run token tries 64 offsets that all match to their cap: $\sum_{d=1}^{64}\min(32,d)=1552$ comparisons per 33 bytes ($\approx47$ per byte, against RLE's 1). \textbf{Connection to the central claim:} these rules separate the two sources of saving and predict where each fails. \Path{code/predict.py} re-evaluates them over each input's construction parameters (run and block lengths), never over its bytes or encoder output.
 
 \section{Correctness and limitations}
 \textbf{Property (RLE).} The output is a list of $(v,c)$ with $1\le c\le255$, concatenating $v^c$ gives the input, and a token repeats the previous byte only if the previous count is 255 (runs are maximal, split only where required).
 
-\textbf{Argument (RLE).} Invariant after reading byte $i$: emitted tokens followed by the open chunk $(v,c)$ decode to $x_0..x_i$, $1\le c\le255$, and $v=x_i$. Initially $(x_0,1)$. If $x_{i+1}=v$ and $c<255$, the chunk grows; if $c=255$, it is emitted and a new chunk $(v,1)$ opens; if $x_{i+1}\ne v$, the chunk is emitted and $(x_{i+1},1)$ opens. Each case keeps the invariant and only the full-chunk case puts two equal-byte tokens next to each other. The loop runs over $n-1$ positions, then the open chunk is emitted, so it terminates with an exact, maximal encoding.
+\textbf{Assumptions and argument (RLE).} Invariant after reading byte $i$: emitted tokens followed by the open chunk $(v,c)$ decode to $x_0..x_i$, $1\le c\le255$, $v=x_i$. Initially $(x_0,1)$. If $x_{i+1}=v$ and $c<255$ the chunk grows; if $c=255$ it is emitted and $(v,1)$ opens; if $x_{i+1}\ne v$ it is emitted and $(x_{i+1},1)$ opens. Each case keeps the invariant, and only the full-chunk case puts equal-byte tokens side by side. After $n-1$ steps the open chunk is emitted: an exact, maximal encoding.
 
 \textbf{Property (LZ77).} Every token is a valid non-overlapping reference that the supplied decoder can follow, the cursor always advances, and each match is the longest with the smallest offset on ties.
 
-\textbf{Argument (LZ77).} Before each token, bytes $x_0..x_{p-1}$ are encoded. A match uses $1\le d\le\min(W,p)$, so its source starts inside the already decoded output; $\ell\le d$ means the whole source $x_{p-d}..x_{p-d+\ell-1}$ precedes $p$, so no byte is copied before it is decoded; $\ell\le n-p$ prevents running past the end. Equality was checked byte by byte, so the copy rebuilds $x_p..x_{p+\ell-1}$. Progress: a literal consumes 1 byte, a match at least 2, so $T\le n$ and the loop ends. The next byte is null only if $p+\ell=n$, which happens at most once, on the last token. Every $d$ is tried and the best is replaced only by a strictly longer match while $d$ increases, so the choice is the longest match and the smallest $d$ among equals.
+\textbf{Assumptions and argument (LZ77).} Before each token $x_0..x_{p-1}$ are encoded. $1\le d\le\min(W,p)$ puts the source inside the decoded output; $\ell\le d$ puts all of it before $p$, so no byte is copied before it exists; $\ell\le n-p$ stops at the end. Bytes were compared one by one, so the copy rebuilds $x_p..x_{p+\ell-1}$. Progress: a literal consumes 1 byte, a match at least 2, so $T\le n$. The next byte is null only if $p+\ell=n$ (last token). Every $d$ is tried in increasing order and only a strictly longer match replaces the best: the longest match, smallest $d$ among equals.
 
-\textbf{Checks:} 203/203 independent checks pass: supplied-decoder round trip, bit recount, run maximality and brute-force re-derivation of every LZ77 token (\Path{results/checks.csv}).
-
-\textbf{What this does not establish:} greedy longest match is not an optimal parse, and the supplied decoder checks validity, not the longest-match choice. Passing checks on 29 inputs supports, but does not prove, the arguments.
+\textbf{What this argument does not establish:} greedy longest match is not an optimal parse, and the supplied decoder checks validity, not the longest-match choice; our independent checks cover that (203/203 pass: decoder round trip, bit recount, run maximality, brute-force re-derivation of every LZ77 token; \Path{results/checks.csv}). Passing them on 29 inputs supports, but does not prove, the arguments.
 
 \section{Complexity analysis}
-\begin{table}[!htb]
-{\small\begin{tabularx}{\textwidth}{@{}lp{1.9cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.6cm}@{}}
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}lp{1.2cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.8cm}@{}}
 \toprule
 Method & Prep. & Main computation & Auxiliary space\\
 \midrule
-\MethodA & none & exactly $n-1$ comparisons, $\Theta(n)$ time & $O(1)$ beyond the $T\le n$ output tokens\\
-\MethodB & none & per token $\min(W,p)$ candidates, each $\le\min(L,d)+1$ comparisons: $O(T\,W\,L)\subseteq O(nWL)$ & $O(1)$ beyond the output; the window is an index range into the input\\
+\MethodA & none & exactly $n-1$ comparisons, $\Theta(n)$ time & $O(R)$ for the list of $R\le n$ run lengths (statistics), beyond the $T\le n$ tokens\\
+\MethodB & none & $\min(W,p)$ candidates per token; total $C\le 2Wn$, i.e.\ $O(nW)$ & $O(1)$ for the search (the window is an index range); $O(W+L)$ histograms\\
 \bottomrule
-\end{tabularx}}
+\end{tabularx}
+\caption{Implementation costs (unit: one byte comparison).}
+\label{tab:cost}
 \end{table}
 
-\textbf{Derivation and assumptions:} unit cost per byte comparison; interpreter overhead not counted. RLE compares each byte after the first once with the open run byte (the split test compares no bytes), so $C=n-1$ always. LZ77 offset $d$ costs (matched $+1$) on a mismatch or $\min(L,d,n-p)$ when capped, so $\min(W,p)\le C_{\text{token}}\le W(L+1)=2112$; with $n/(L+1)\le T\le n$, total work lies between $\approx nW/(L+1)$ and $nW(L+1)$, linear in $n$ for fixed $W,L$.
+\textbf{Derivation and assumptions:} unit cost per byte comparison; interpreter overhead not counted. RLE compares each byte after the first once with the open run byte (splitting compares nothing): $C=n-1$ always. An LZ77 candidate stops at a mismatch (matched $+1$) or its cap, so it costs at most cap$(d)$ and at most $\ell+1$ ($\ell$ = the token's best length): $\min(W,p)\le C_{\text{token}}\le\sum_{d\le\min(W,p)}\min(L,d,n-p)\le1552$ and $C_{\text{token}}\le\min(W,p)(\ell+1)$. A match covers $\ell+1$ bytes and a literal costs at most $2\min(W,p)$, so $C\le2Wn$; with $T\ge n/(L+1)$, $C\gtrsim nW/(L+1)$: linear in $n$, constant set by $W$.
 
-\textbf{Effect of implementation choices:} the naive search tries all $\min(W,p)$ candidates (no early exit, no index, as the brief requires); runs are LZ77's worst case for work.
+\textbf{Effect of implementation choices:} every candidate is tried: the brief excludes index structures, and having no early exit at the cap is our choice. Runs are the worst case \emph{per token} (1552); literal-heavy inputs are the worst \emph{per byte}, up to $2W=128$.
 
 \section{Experimental design}
 \subsection{Input families and completed conditions}
-\begin{table}[!htb]
-{\small\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{2.4cm}@{}}
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.6cm}@{}}
 \toprule
-Family & Generation rule & Sizes $n$ & Fixed factors\\
+Family & Generation rule & Fixed factors\\
 \midrule
-Long runs (LR) & 4--7 runs, a distinct byte per run, e.g.\ 1024 = 300+40+520+164; 2, 4 and 5 runs exceed 255 & 1024, 4096, 16384 & deterministic (no seed)\\
-Repeated blocks (RB) & 96-byte segments, each a block of $b$ distinct bytes repeated, $b$ cycling 4,6,8,12,16,24,32; neighbouring segments use disjoint bytes, so no run exceeds 1 and every reuse distance is a multiple of $b$ within $W$ & 1024, 4096, 16384 & seeds 11, 12, 13\\
-Weak repetition (WR) & uniform bytes over 16 symbols \texttt{a}..\texttt{p} & 1024, 4096, 16384 & seed 1 (core) + seeds 2--5 (extra)\\
+Long runs (LR) & 4--7 runs, a distinct byte per run, e.g.\ 1024 = 300+40+520+164; 2, 4, 5 runs exceed 255 & deterministic\\
+Repeated blocks (RB) & 96-byte segments, each a block of $b$ distinct bytes repeated ($b$ cycles 4,6,8,12,16,24,32); neighbouring segments disjoint: runs of 1, reuse distances multiples of $b\le W$ & seeds 11, 12, 13\\
+Weak repetition (WR) & uniform bytes over 16 symbols \texttt{a}..\texttt{p} & seed 1; extra seeds 2--5\\
 \bottomrule
-\end{tabularx}}
+\end{tabularx}
+\caption{Input families; all three use $n\in\{1024,4096,16384\}$.}
+\label{tab:families}
 \end{table}
 
-The suggested 256 bytes was replaced by 16384: a 256-byte file cannot hold ``a few long runs, some exceeding 255''. Core: \Path{LR_n}, \Path{RB_n}, \Path{WR_n} (9 cases); extra \Path{WR_n_S2..S5}; worked \Path{WK_RUN}, \Path{WK_BLK}; challenge \Path{CH_*}; edge checks \Path{EDGE_*}. \Path{data/manifest.csv} lists all 29 inputs (\Path{data/inputs/<case_id>.bin}).
+\textbf{Sizes:} 256 bytes cannot hold ``a few long runs, some exceeding 255''. We use 1024, 4096 and 16384 in every family, so each size is a paired control across families, and 16384 shows the asymptotic behaviour (ratio floor, comparisons per byte).
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Case IDs & Role & Family and size or setting\\
+\midrule
+LR\_$n$, RB\_$n$, WR\_$n$ & core (9) & Table~\ref{tab:families}, $n=1024,4096,16384$\\
+WR\_$n$\_S2..S5 & extra (12) & WR, seeds 2--5, same $n$\\
+WK\_RUN, WK\_BLK & worked & 300 $\times$ A; \texttt{uvwxyz} $\times$ 3\\
+CH\_D64, CH\_D65, CH\_SR; CH\_HDR16 & challenge & $n=4096$; $n=16$ (Section 7.2)\\
+EDGE\_EMPTY, EDGE\_ONE & check & $n=0$, $n=1$\\
+\bottomrule
+\end{tabular}
+\caption{Case inventory: 29 inputs saved as \Path{data/inputs/<case_id>.bin}, one row each in \Path{data/manifest.csv}.}
+\label{tab:cases}
+\end{table}
 
 \subsection{Measurements controls and execution}
-\begin{sloppypar}
-\textbf{Measurements} (all CSVs use the required headers):
-\begin{itemize}
-\item \emph{Size:} $B$ in bits from the supplied counters, $\rho$ and $T$.
-\item \emph{Work:} $C$ for both methods, plus LZ77 candidate offsets, from the encoder counters.
-\item \emph{Structure:} run-length histogram and split runs; LZ77 match lengths, offsets and literals (\Path{results/structure.csv}).
-\item \emph{Verification:} exact byte equality after decoding with the supplied decoders (\Path{results/checks.csv}).
-\item \emph{Records:} token streams in \Path{results/outputs/<case_id>_<method>.json}; predictions in \Path{results/predictions.csv}.
-\end{itemize}
-\end{sloppypar}
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Measurement & Definition and unit & How it is obtained\\
+\midrule
+Size & $B$ (bits, incl.\ header); $\rho=B/8n$; tokens $T$ & supplied counters\\
+Work & byte comparisons $C$; LZ77 candidate offsets & encoder counters\\
+Structure & run lengths, split runs; match lengths, offsets & \Path{results/structure.csv}\\
+Verification & byte equality after decoding & supplied decoders, \Path{checks.csv}\\
+\bottomrule
+\end{tabular}
+\caption{Measurements.}
+\label{tab:measures}
+\end{table}
 
-\textbf{Environment and reproducibility:} Python 3.13.5, Windows 11 x86-64, standard library only for the algorithms (matplotlib 3.10.0 for figures). Counts are deterministic (\texttt{repeat} blank); no timing is reported, and every case finishes (under 4\,s in total), so no cutoff was needed. \Path{python code/run_all.py} then \Path{python code/check_all.py} reproduce every value.
+\textbf{Environment and reproducibility:} Python 3.13.5, Windows 11 x86-64, standard library only for the algorithms (matplotlib 3.10.0 for figures). Counts are deterministic (\texttt{repeat} blank); no timing is reported. \Path{python code/run_all.py} then \Path{python code/check_all.py} reproduce every value. Token streams are in \Path{results/outputs/}; required CSV headers:
+{\footnotesize\begin{tabular}{@{}ll@{}}
+\Path{data/manifest.csv} & \Path{case_id,family,size_or_setting,input_file,parameters,seed}\\
+\Path{results/measurements.csv} & \Path{case_id,method,metric,value,unit,repeat}\\
+\Path{results/checks.csv} & \Path{case_id,method,check,passed,details}\\
+\end{tabular}}
 
-\textbf{Controls and possible confounders:} both methods read the same saved file under the same settings; verification runs outside the counters. In LR a larger $n$ also changes the run lengths, so size is explained through $r_i$, not $n$; in RB the segment length is fixed (96 bytes), so $n$ changes only the number of segments. WR uses 5 seeds per size; edge inputs are checks only.
+\textbf{Controls and possible confounders:} both methods read the same saved file under the same settings; verification runs outside the counters. In LR a larger $n$ also changes the run lengths, so size is explained through $r_i$, not $n$; in RB the segment length is fixed, so $n$ changes only the number of segments.
 
-
+\textbf{Execution limits and treatment of extra cases:} every case completes for both methods, so no cutoff was needed. Extra WR seeds support distribution claims only; edge inputs are checks.
 
 \section{Results and discussion}
 \subsection{Measured results and the prediction}
@@ -203,30 +244,32 @@ WR\_4096 & 61376 & 1.873 & 4095 & 63700 & 1.944 & 2894 (2311/583) & 195051\\
 WR\_16384 & 244576 & 1.866 & 16383 & 253618 & 1.935 & 11527 (9181/2346) & 782062\\
 \bottomrule
 \end{tabular}
-\caption{Core results (9 cases $\times$ 2 methods). $C$ = byte comparisons. Source: \Path{results/measurements.csv}; command \Path{python code/run_all.py}.}
+\caption{Core results (9 cases $\times$ 2 methods). The supplied decoder reconstructed every byte for every case and method. Source: \Path{results/summary_table.csv}; \Path{python code/run_all.py}, \Path{python code/check_all.py}.}
 \label{tab:core}
 \end{table}
 
 \begin{figure}[!tb]
 \centering
-\includegraphics[width=0.92\linewidth]{figures/fig_ratio_by_family.pdf}
-\includegraphics[width=0.92\linewidth]{figures/fig_work_by_family.pdf}
-\caption{Top: compression ratio $\rho=B/8n$ (dashed line: $\rho=1$). Bottom: byte comparisons per input byte (log scale). Core cases LR/RB/WR; data \Path{results/plots/fig_ratio_by_family.csv}, \Path{fig_work_by_family.csv}; command \Path{python code/plots.py}.}
+\includegraphics[width=0.78\linewidth]{figures/fig_ratio_by_family.pdf}
+\includegraphics[width=0.78\linewidth]{figures/fig_work_by_family.pdf}
+\caption{Top: ratio $\rho=B/8n$ (dashed: $\rho=1$). Bottom: comparisons per input byte (log scale). Data \Path{results/plots/fig_*_by_family.csv}; \Path{python code/plots.py}.}
 \label{fig:main-result}
 \end{figure}
 
-\textbf{Size.} On long runs RLE needs 7, 19 and 67 tokens, exactly $\sum\lceil r_i/255\rceil$ (3, 13 and 60 of them from splitting). LZ77 is about 10 times larger because a token covers at most 33 bytes; its ratio falls towards the predicted floor $1/12$ as runs lengthen (0.132, 0.102, 0.089). On repeated blocks RLE gives $\rho=2.00$ (every byte is its own run) and LZ77 0.45--0.49; 74--78\% of LZ77 tokens are literals, because each new block costs $b$ literals before it can be copied. Weak repetition expands under both. RLE's mean over 5 seeds matches the predicted $2(1-1/16)=1.875$ (1.876, 1.874, 1.873). LZ77 finds mostly 2-byte matches (WR\_4096: 548 of 583; LR\_4096: 114 of 141 at length 32; \Path{results/structure.csv}), which save too little against a 22-bit token: mean $\rho$ 1.92--1.94, below RLE in only 1 of 15 files.
+\textbf{Interpretation and evidence file locations.} Sources in \Path{results/}: \Path{summary_table.csv}, \Path{structure.csv}, \Path{predictions.csv}. \emph{Size:} on long runs RLE needs 7, 19 and 67 tokens, exactly $\sum\lceil r_i/255\rceil$ (3, 13 and 60 from splitting); LZ77 is 7.5--10.5 times larger and falls towards its floor $1/12$ (0.132, 0.102, 0.089). On repeated blocks RLE gives $\rho=2.00$ and LZ77 0.45--0.49; 74--78\% of LZ77 tokens are the literals of each new block, so this ratio reflects the 96-byte segments and the mix of $b$ (Section 3), not a general constant. Weak repetition expands under both: RLE's mean over 5 seeds is 1.876, 1.874, 1.872 against the predicted 1.875; LZ77's literal fraction is 0.79 on average (0.76--0.81) against the estimated 0.78, and $\rho$ is 1.92--1.94, below RLE in only 1 of 15 files.
 
-\textbf{Work.} RLE always makes $n-1$ comparisons; LZ77 makes 13--48 per byte. Long runs approach the predicted $1552/33\approx47$ (39.9, 44.3, 46.2); in WR a literal costs $\approx64\cdot16/15\approx68$. RB is cheapest (12.9--14.1) because most candidates fail at the first comparison; there, the first appearance of each block (about 64 comparisons per byte) dominates.
+\textbf{Structure.} LR has 4--7 runs; every RB run has length 1; 93\% of WR runs have length 1 (expected $15/16$). All 840 RB matches use a multiple of their block length, as the model assumes; most LR matches use $d=32$ (24/43, 114/141, 484/517); CH\_D64 uses $d=64$ in all 123.
 
-\textbf{Prediction check.} \Path{code/predict.py} predicts 121 values (tokens, bits, comparisons, candidates, matched bytes) for LR, RB, the worked inputs and three challenges from construction parameters only; all 121 equal the measurements (\Path{results/predictions.csv}), e.g.\ RB\_4096: $T=734$, $B=16172$, $C=57350$.
+\textbf{Work.} RLE always makes $n-1$ comparisons; LZ77 makes 13--64 per byte. Long runs approach the predicted 47 (39.9, 44.3, 46.2) but are not the most expensive per byte: literal-heavy inputs cost more (WR 46.3--47.7, CH\_SR 60.0, CH\_D65 63.5), within the $2W$ bound. RB is cheapest (12.9--14.1).
+
+\textbf{Prediction check.} For LR, RB, the worked inputs and the challenges, the re-evaluated rules give 103 exact values (tokens, bits, comparisons, candidates, matched bytes; 121 with the trivial edge inputs), and all equal the measurements. This confirms the derivations and their structural assumptions; the independent checks, not this agreement, establish the code's correctness.
 
 \subsection{Challenge case}
-\textbf{Claim examined:} the recommendation drawn from the core results, ``LZ77 for repeated blocks, RLE for runs''. \textbf{Inputs:} \Path{CH_D64}/\Path{CH_D65}: 64 or 65 distinct bytes repeated to 4096 bytes (reuse distance at or just beyond $W$); \Path{CH_SR}: 4096 bytes of runs of length 1--3 (seed 7); \Path{CH_HDR16}: \texttt{abcd}$\times4$.
+\textbf{Claim or assumption examined:} the recommendation of Section 1 applied without its conditions.
 
+\textbf{Case ID and input:} \Path{CH_D64}/\Path{CH_D65}: 64 or 65 distinct bytes repeated to 4096 bytes, so only the reuse distance changes, from $W$ to $W+1$ (the period exceeds $L$, unlike RB); \Path{CH_SR}: runs of 1--3 bytes (mean 1.99, seed 7); \Path{CH_HDR16}: \texttt{abcd}$\times4$.
 
-
-\textbf{Prediction and observed result:} Beyond $W$ no offset reaches the earlier copy, so LZ77 emits only literals: predicted and measured $B=32+22\cdot4096=90144$ ($\rho=2.751$), against 0.126 at distance 64; RLE is 2.001 for both. For short runs RLE gives $\rho\approx2/\bar r$; measured 1.005. A model with no matches across runs predicts all-literal LZ77, but random bytes repeat inside the window: 111 matches of length 2--3 appear, so the model is slightly wrong, yet LZ77 still reaches $\rho=2.586$. On \Path{CH_HDR16} the LZ77 tokens take 124 bits, fewer than the 128 original bits, but the header raises $B$ to 156 ($\rho=1.22$). The header adds $4/n$ to $\rho$: under 1\% only for $n>400$.
+\textbf{Prediction and observed result} (Table~\ref{tab:challenge}): at distance 65 no offset reaches the copy, so all tokens are literals: $B=32+22\cdot4096=90144$ as predicted, against $\rho=0.126$ at distance 64. Short runs give $\rho_{\text{RLE}}\approx2/\bar r$, measured 1.005. Our model assumed no matches across runs (all-literal LZ77), but random bytes recur in the window (111 matches of length 2--3): it is slightly wrong. On \Path{CH_HDR16} the LZ77 tokens take 124 bits, under the 128 original bits, but the header raises $B$ to 156; it adds $4/n$ to $\rho$.
 
 \begin{table}[htbp]
 \centering\small
@@ -240,17 +283,18 @@ CH\_SR & runs of 1--3 bytes & 1.005 & 2.586 & 3850 (3739/111) & 90144 / 84732 (m
 CH\_HDR16 & $n=16$ & 2.250 & 1.219 & 6 (4/2) & 156 / 156\\
 \bottomrule
 \end{tabular}
-\caption{Challenge cases (\Path{data/inputs/CH_*.bin}; \Path{results/predictions.csv}; plot \Path{results/plots/fig_challenge_ratio.png}).}
+\caption{Challenge cases (\Path{data/inputs/CH_*.bin}; \Path{results/predictions.csv}).}
 \label{tab:challenge}
 \end{table}
 
-\textbf{Effect on the claim:} the recommendation holds only with its conditions stated: LZ77 needs the earlier copy within $W$ bytes, otherwise it costs 22 bits per byte, worse than RLE; RLE needs mean run length above 2 bytes; and on inputs of a few dozen bytes the header can reverse a saving.
+\textbf{Effect on the claim:} the recommendation needs its conditions: LZ77 needs the earlier copy within $W$ bytes (else 22 bits per byte, worse than RLE); RLE needs mean run length above 2; on inputs of a few dozen bytes the header can reverse a saving.
 
 \subsection{Limitations}
-Inputs are synthetic with clean structure (distinct bytes inside blocks, disjoint neighbouring segments); real data mixes the families. Sizes are modeled bits without entropy coding, for one $(W,L)$. Work counts comparisons of a naive search, not time. WR claims rest on 5 seeds per size. Greedy parsing is not optimal, so LZ77 sizes are for this parser only.
+Inputs are synthetic with clean structure; real data mixes the families, and the RB ratio depends on our segment length. Sizes are modeled bits without entropy coding, for one $(W,L)$. Work counts comparisons of a naive search, not time. WR claims rest on 5 seeds per size. Greedy parsing is not optimal, so LZ77 sizes are for this parser only.
 
 \section{Conclusion}
-Runs and repeated blocks act through different quantities. RLE's size is $32+16\sum\lceil r_i/255\rceil$ bits and its work always $n-1$ comparisons: long runs reach $\rho\approx0.008$ at minimal work, but every byte that differs from its neighbour costs 16 bits, doubling block-structured or random data. LZ77's size depends on how many bytes each 22-bit token copies from the last 64 bytes: blocks repeated within the window reach $\rho\approx0.5$, long runs approach $1/12$, at 13--48 comparisons per byte. The claim is supported for the constructed families, with every exact prediction matched, and qualified by the challenge: reuse distance beyond $W$, runs of about 2 bytes, or a very short input remove the advantage of the method that would otherwise be recommended.
+RLE costs $32+16\sum\lceil r_i/255\rceil$ bits and always $n-1$ comparisons: long runs reach $\rho\approx0.008$, but each byte unlike its neighbour costs 16 bits. LZ77 pays about $b$ literals per new block and then copies that double up to 33 bytes per token, so its ratio grows with the reuse distance and falls towards $1/12$ as repetition lasts; its work is at most $2W$ comparisons per byte. ``RLE for runs, LZ77 for repeated blocks'' holds only with its conditions: reuse distance within $W$, runs longer than 2 bytes, inputs long enough to absorb the header.
+
 
 % Sections 1--8 end here. Count their pages before final submission.
 \clearpage
@@ -275,7 +319,7 @@ CS5005 course staff, ``CS5005 teaching compression format'' (FORMAT.md) and supp
 
 \textbf{My specific actions on joint work:} chose the family sizes, seeds and challenge cases; set up the Git repository; directed the generators, runner, checker, figures, report draft and slides; ran the fresh-extract packaging check (\Path{code/package.py}).
 
-\textbf{Code evidence with ZIP-relative paths and function names:} \Path{code/rle.py: encode_rle, _stats}; \Path{code/predict.py: rle_from_segments}; \Path{code/check_all.py: check_rle_rules}; \Path{code/generate.py: long_runs}; integration in \Path{code/run_all.py: run_case} and \Path{code/package.py: main}.
+\textbf{Code evidence with ZIP-relative paths and function names:} \Path{code/rle.py: encode_rle, _stats}; \Path{code/predict.py: rle_from_segments}; \Path{code/check_all.py: check_rle_rules}. Joint (README member table): \Path{code/generate.py} (I led \Path{long_runs}), \Path{code/run_all.py}, \Path{code/check_all.py: check_family, write_summary, main}, \Path{code/plots.py}, \Path{code/package.py}.
 
 \textbf{Analysis evidence with report sections and worked-example or trace locations:} Section 3 (RLE trace rows and RLE prediction), Section 4 (RLE property and invariant), Section 5 (RLE row and $C=n-1$ derivation), Section 7.1 (RLE size and work interpretation); \Path{results/traces/WK_RUN_rle.txt}, \Path{results/traces/WK_BLK_rle.txt}.
 
@@ -292,7 +336,7 @@ CS5005 course staff, ``CS5005 teaching compression format'' (FORMAT.md) and supp
 
 \textbf{My specific actions on joint work:} reviewed the challenge design (reuse distance 64 against 65, short runs, the 16-byte header case) and its interpretation in Section 7.2; contributed to the conclusion.
 
-\textbf{Code evidence with ZIP-relative paths and function names:} \Path{code/lz77.py: encode_lz77, _stats}; \Path{code/predict.py: lz77_from_segments}; \Path{code/check_all.py: check_lz77_rules, best_match_bruteforce}.
+\textbf{Code evidence with ZIP-relative paths and function names:} \Path{code/lz77.py: encode_lz77, _stats}; \Path{code/predict.py: lz77_from_segments}; \Path{code/check_all.py: check_lz77_rules, best_match_bruteforce}. Joint: as listed in the README member table.
 
 \textbf{Analysis evidence with report sections and worked-example or trace locations:} Section 3 (LZ77 trace rows and prediction), Section 4 (LZ77 validity, progress and tie rule), Section 5 (LZ77 bounds), Section 7.2 (challenge); \Path{results/traces/WK_RUN_lz77.txt}, \Path{results/traces/WK_BLK_lz77.txt}, \Path{results/traces/CH_HDR16_lz77.txt}.
 

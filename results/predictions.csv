@@ -58,76 +58,91 @@ WR_1024,rle,modeled_bits,15393.0,15312,-81,"expected value, k=16 uniform"
 WR_1024,rle,byte_comparisons,1023,1023,0,exact: n-1
 WR_1024,lz77,modeled_bits,22560,15916,-6644,upper bound: all literals
 WR_1024,lz77,candidate_offsets,63456,44611,-18845,upper bound: one token per byte
+WR_1024,lz77,literal_fraction,0.778,0.798,0.02,estimate: no 2-byte match among W offsets
 WR_1024_S2,rle,token_count,960.1,959,-1.1,"expected value, k=16 uniform"
 WR_1024_S2,rle,modeled_bits,15393.0,15376,-17,"expected value, k=16 uniform"
 WR_1024_S2,rle,byte_comparisons,1023,1023,0,exact: n-1
 WR_1024_S2,lz77,modeled_bits,22560,15036,-7524,upper bound: all literals
 WR_1024_S2,lz77,candidate_offsets,63456,41853,-21603,upper bound: one token per byte
+WR_1024_S2,lz77,literal_fraction,0.778,0.758,-0.02,estimate: no 2-byte match among W offsets
 WR_1024_S3,rle,token_count,960.1,965,4.9,"expected value, k=16 uniform"
 WR_1024_S3,rle,modeled_bits,15393.0,15472,79,"expected value, k=16 uniform"
 WR_1024_S3,rle,byte_comparisons,1023,1023,0,exact: n-1
 WR_1024_S3,lz77,modeled_bits,22560,15938,-6622,upper bound: all literals
 WR_1024_S3,lz77,candidate_offsets,63456,44555,-18901,upper bound: one token per byte
+WR_1024_S3,lz77,literal_fraction,0.778,0.797,0.019,estimate: no 2-byte match among W offsets
 WR_1024_S4,rle,token_count,960.1,952,-8.1,"expected value, k=16 uniform"
 WR_1024_S4,rle,modeled_bits,15393.0,15264,-129,"expected value, k=16 uniform"
 WR_1024_S4,rle,byte_comparisons,1023,1023,0,exact: n-1
 WR_1024_S4,lz77,modeled_bits,22560,15960,-6600,upper bound: all literals
 WR_1024_S4,lz77,candidate_offsets,63456,44422,-19034,upper bound: one token per byte
+WR_1024_S4,lz77,literal_fraction,0.778,0.798,0.02,estimate: no 2-byte match among W offsets
 WR_1024_S5,rle,token_count,960.1,962,1.9,"expected value, k=16 uniform"
 WR_1024_S5,rle,modeled_bits,15393.0,15424,31,"expected value, k=16 uniform"
 WR_1024_S5,rle,byte_comparisons,1023,1023,0,exact: n-1
 WR_1024_S5,lz77,modeled_bits,22560,16004,-6556,upper bound: all literals
 WR_1024_S5,lz77,candidate_offsets,63456,44568,-18888,upper bound: one token per byte
+WR_1024_S5,lz77,literal_fraction,0.778,0.802,0.024,estimate: no 2-byte match among W offsets
 WR_4096,rle,token_count,3840.1,3834,-6.1,"expected value, k=16 uniform"
 WR_4096,rle,modeled_bits,61473.0,61376,-97,"expected value, k=16 uniform"
 WR_4096,rle,byte_comparisons,4095,4095,0,exact: n-1
 WR_4096,lz77,modeled_bits,90144,63700,-26444,upper bound: all literals
 WR_4096,lz77,candidate_offsets,260064,183619,-76445,upper bound: one token per byte
+WR_4096,lz77,literal_fraction,0.778,0.799,0.021,estimate: no 2-byte match among W offsets
 WR_4096_S2,rle,token_count,3840.1,3836,-4.1,"expected value, k=16 uniform"
 WR_4096_S2,rle,modeled_bits,61473.0,61408,-65,"expected value, k=16 uniform"
 WR_4096_S2,rle,byte_comparisons,4095,4095,0,exact: n-1
 WR_4096_S2,lz77,modeled_bits,90144,62336,-27808,upper bound: all literals
 WR_4096_S2,lz77,candidate_offsets,260064,179453,-80611,upper bound: one token per byte
+WR_4096_S2,lz77,literal_fraction,0.778,0.784,0.006,estimate: no 2-byte match among W offsets
 WR_4096_S3,rle,token_count,3840.1,3843,2.9,"expected value, k=16 uniform"
 WR_4096_S3,rle,modeled_bits,61473.0,61520,47,"expected value, k=16 uniform"
 WR_4096_S3,rle,byte_comparisons,4095,4095,0,exact: n-1
 WR_4096_S3,lz77,modeled_bits,90144,64646,-25498,upper bound: all literals
 WR_4096_S3,lz77,candidate_offsets,260064,186251,-73813,upper bound: one token per byte
+WR_4096_S3,lz77,literal_fraction,0.778,0.808,0.03,estimate: no 2-byte match among W offsets
 WR_4096_S4,rle,token_count,3840.1,3821,-19.1,"expected value, k=16 uniform"
 WR_4096_S4,rle,modeled_bits,61473.0,61168,-305,"expected value, k=16 uniform"
 WR_4096_S4,rle,byte_comparisons,4095,4095,0,exact: n-1
 WR_4096_S4,lz77,modeled_bits,90144,64470,-25674,upper bound: all literals
 WR_4096_S4,lz77,candidate_offsets,260064,185542,-74522,upper bound: one token per byte
+WR_4096_S4,lz77,literal_fraction,0.778,0.806,0.028,estimate: no 2-byte match among W offsets
 WR_4096_S5,rle,token_count,3840.1,3845,4.9,"expected value, k=16 uniform"
 WR_4096_S5,rle,modeled_bits,61473.0,61552,79,"expected value, k=16 uniform"
 WR_4096_S5,rle,byte_comparisons,4095,4095,0,exact: n-1
 WR_4096_S5,lz77,modeled_bits,90144,63348,-26796,upper bound: all literals
 WR_4096_S5,lz77,candidate_offsets,260064,182296,-77768,upper bound: one token per byte
+WR_4096_S5,lz77,literal_fraction,0.778,0.796,0.018,estimate: no 2-byte match among W offsets
 WR_16384,rle,token_count,15360.1,15284,-76.1,"expected value, k=16 uniform"
 WR_16384,rle,modeled_bits,245793.0,244576,-1217,"expected value, k=16 uniform"
 WR_16384,rle,byte_comparisons,16383,16383,0,exact: n-1
 WR_16384,lz77,modeled_bits,360480,253618,-106862,upper bound: all literals
 WR_16384,lz77,candidate_offsets,1046496,736131,-310365,upper bound: one token per byte
+WR_16384,lz77,literal_fraction,0.778,0.796,0.018,estimate: no 2-byte match among W offsets
 WR_16384_S2,rle,token_count,15360.1,15386,25.9,"expected value, k=16 uniform"
 WR_16384_S2,rle,modeled_bits,245793.0,246208,415,"expected value, k=16 uniform"
 WR_16384_S2,rle,byte_comparisons,16383,16383,0,exact: n-1
 WR_16384_S2,lz77,modeled_bits,360480,251316,-109164,upper bound: all literals
 WR_16384_S2,lz77,candidate_offsets,1046496,729213,-317283,upper bound: one token per byte
+WR_16384_S2,lz77,literal_fraction,0.778,0.791,0.013,estimate: no 2-byte match among W offsets
 WR_16384_S3,rle,token_count,15360.1,15330,-30.1,"expected value, k=16 uniform"
 WR_16384_S3,rle,modeled_bits,245793.0,245312,-481,"expected value, k=16 uniform"
 WR_16384_S3,rle,byte_comparisons,16383,16383,0,exact: n-1
 WR_16384_S3,lz77,modeled_bits,360480,252768,-107712,upper bound: all literals
 WR_16384_S3,lz77,candidate_offsets,1046496,733515,-312981,upper bound: one token per byte
+WR_16384_S3,lz77,literal_fraction,0.778,0.793,0.015,estimate: no 2-byte match among W offsets
 WR_16384_S4,rle,token_count,15360.1,15330,-30.1,"expected value, k=16 uniform"
 WR_16384_S4,rle,modeled_bits,245793.0,245312,-481,"expected value, k=16 uniform"
 WR_16384_S4,rle,byte_comparisons,16383,16383,0,exact: n-1
 WR_16384_S4,lz77,modeled_bits,360480,252782,-107698,upper bound: all literals
 WR_16384_S4,lz77,candidate_offsets,1046496,733382,-313114,upper bound: one token per byte
+WR_16384_S4,lz77,literal_fraction,0.778,0.794,0.016,estimate: no 2-byte match among W offsets
 WR_16384_S5,rle,token_count,15360.1,15356,-4.1,"expected value, k=16 uniform"
 WR_16384_S5,rle,modeled_bits,245793.0,245728,-65,"expected value, k=16 uniform"
 WR_16384_S5,rle,byte_comparisons,16383,16383,0,exact: n-1
 WR_16384_S5,lz77,modeled_bits,360480,250084,-110396,upper bound: all literals
 WR_16384_S5,lz77,candidate_offsets,1046496,725528,-320968,upper bound: one token per byte
+WR_16384_S5,lz77,literal_fraction,0.778,0.788,0.01,estimate: no 2-byte match among W offsets
 WK_RUN,rle,token_count,2,2,0,exact model from run lengths
 WK_RUN,rle,modeled_bits,64,64,0,exact model from run lengths
 WK_RUN,rle,byte_comparisons,299,299,0,exact model from run lengths

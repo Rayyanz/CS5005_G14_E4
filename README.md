@@ -1,4 +1,4 @@
-# CS5005 G14 E4 - Runs and repeated blocks in RLE and LZ77
+# Runs and repeated blocks in RLE and LZ77
 
 Group G14: Student 1 Muhammad Rayyan (26I-7827), Student 2 Hamza Mahmood (25I-7810).
 
